@@ -1265,7 +1265,347 @@ Promise.all([preload(),fontP]).then(async()=>{
   setTimeout(()=>{dropIn(L,(c,k)=>c*70+(4-k)*24);setTimeout(()=>$$('#board .cell').forEach(n=>n.style.transitionDelay='0ms'),1200);},250);
   BOOTED=true;window.__G={S,doSpin,GE,ready:true,rig:k=>{S.rig=k;},bigWin,freeSpins,pickShow,cobrar,maxWin,LS,ui,setHunger:v=>{LS.set('h_'+bet(),v);hUI();},crash:m=>{S.rigCrash=m;},resetTips:()=>{TIPS={};LS.set('tips',TIPS);},tip};
 });
+/* DEMO SHOWCASE — not part of the production game.
+   Set DEMO_TOOLS to false to remove the button, the panel and every shortcut. */
+const DEMO_TOOLS = true;
+if (DEMO_TOOLS) {
+  const DEMO_COPY = {
+    es: {
+      title: 'MODO DEMO · SOLO PARA PRESENTACIÓN',
+      sub: 'No forma parte del juego de producción',
+      purpose: 'Para presentar todas las animaciones y funciones del juego. Solo demo, no producción.',
+      tag: 'no producción',
+      close: 'CERRAR',
+      busy: 'ESPERA · HAY UNA JUGADA EN CURSO',
+      anim: 'Animaciones',
+      funcs: 'Funciones en el juego',
+      bonus: 'Bonos',
+      prizes: 'Premios',
+      cob: 'Cobrar'
+    },
+    en: {
+      title: 'DEMO MODE · PRESENTATION ONLY',
+      sub: 'Not part of the production game',
+      purpose: 'To present every animation and feature in the game. Demo only, not production.',
+      tag: 'not in production',
+      close: 'CLOSE',
+      busy: 'WAIT · A PLAY IS IN PROGRESS',
+      anim: 'Animations',
+      funcs: 'In-game features',
+      bonus: 'Bonuses',
+      prizes: 'Wins',
+      cob: 'Cash-out'
+    }
+  };
+  const DEMO_SECTIONS = [
+    { id: 'anim', items: [
+      ['clip:opening', 'Apertura', 'Opening clip'],
+      ['clip:scatter', 'Disparo', 'Scatter clip'],
+      ['intro', 'Intro del show', 'Show intro'],
+      ['introLoop', 'Intro en bucle', 'Intro loop'],
+      ['chomp', 'Ñam', 'Chomp'],
+      ['clip:throw', 'Donas doradas', 'Throw clip'],
+      ['clip:clearout', 'Barrido', 'Clear-out clip'],
+      ['clip:hunger', 'Hambre llena', 'Hunger-full clip'],
+      ['clip:maxwin', 'Final máximo', 'Max-win clip'],
+      ['clip:cobrar', 'Cobrar tenso', 'Nervous cash-out clip'],
+      ['clip:cobrarWin', 'Festejo al cobrar', 'Cash-out cheer']
+    ]},
+    { id: 'funcs', items: [
+      ['sc4', '4 Gordos', 'Scatter ×4 in one spin'],
+      ['sc5', '5 Gordos', 'Scatter ×5 in one spin'],
+      ['sc6', '6 Gordos', 'Scatter ×6 in one spin'],
+      ['tumble', 'Cascada', 'Tumble chain'],
+      ['eat', 'Come multiplicadores', 'Multiplier donuts / eat'],
+      ['throw', 'Lanzamiento', 'Throw golden donuts'],
+      ['clear', 'Barrido en el giro', 'Clear-out on a spin'],
+      ['hungerSpin', 'Giro con hambre', 'Hunger-full spin'],
+      ['retrigSpin', 'Retrigger (un giro)', 'Retrigger on one free spin'],
+      ['merge', 'Fusión en Vitrina', 'Sticky donut merges']
+    ]},
+    { id: 'bonus', items: [
+      ['fs:buffet', 'Buffet', 'Free spins · Buffet'],
+      ['fs:vitrina', 'Vitrina', 'Free spins · Vitrina'],
+      ['fs:buffet:super', 'Súper Buffet', 'Super Buffet'],
+      ['fs:vitrina:super', 'Súper Vitrina', 'Super Vitrina'],
+      ['pick', 'Elige tu show', 'Pick your show'],
+      ['fs:retrigger', 'Retrigger en el show', 'Retrigger during the show']
+    ]},
+    { id: 'prizes', items: [
+      ['big:25', 'Gran ganancia', 'Big win'],
+      ['big:60', 'Mega ganancia', 'Mega win'],
+      ['big:120', 'Épica', 'Epic win'],
+      ['max', 'Max win', 'Max win clip + banner'],
+      ['total', 'Total del show', 'Show-over total screen']
+    ]},
+    { id: 'cob', items: [
+      ['cob:sample', 'Ronda de ejemplo · 50x', 'Sample round · 50× bet'],
+      ['cob:bust', 'Forzar crash', 'Force a crash'],
+      ['cob:win', 'Cobrar alto', 'Force a high cash-out']
+    ]}
+  ];
+
+  const demoLang = () => (S.lang === 'en' ? 'en' : 'es');
+  const demoL = (k) => DEMO_COPY[demoLang()][k];
+
+  const style = document.createElement('style');
+  style.textContent = [
+    '#demoBtn{position:fixed;z-index:45;top:4px;right:4px;display:flex;flex-direction:column;align-items:center;gap:2px;',
+    'border:2px dashed #111;border-radius:8px;padding:3px 5px 4px;cursor:pointer;line-height:1;',
+    'background:repeating-linear-gradient(135deg,#ffe14a 0 6px,#161616 6px 12px);',
+    'box-shadow:0 2px 0 #000,0 0 0 2px rgba(255,225,74,.35);max-width:86px}',
+    '#demoBtn b{font-size:11px;letter-spacing:.08em;background:#ffe14a;color:#111;padding:2px 5px;border-radius:3px}',
+    '#demoBtn small{font:700 8px/1.15 Arial,sans-serif;background:#111;color:#ffe14a;padding:2px 3px;border-radius:3px;text-align:center}',
+    'body:has(.ov.on) #demoBtn{visibility:hidden}',
+    '#demoov{align-items:flex-start;overflow:auto;padding:10px}',
+    '#demoov .demo-card{width:min(96vw,560px);max-height:none;margin:0 auto;text-align:left;padding:14px 12px 16px;',
+    'background:linear-gradient(#3a3a3a,#1a1a1a);border:3px dashed #ffe14a;box-shadow:0 0 0 4px #111,0 12px 30px rgba(0,0,0,.55)}',
+    '#demoov h2{font-size:18px;line-height:1.15;margin:0 0 4px;color:#ffe14a;text-shadow:none}',
+    '#demoov .demo-sub{margin:0 0 6px;font:700 12px/1.3 Arial,sans-serif;color:#fff}',
+    '#demoov .demo-purpose{margin:0 0 10px;font:600 12px/1.35 Arial,sans-serif;color:#ffe14a}',
+    '#demoov h3{margin:12px 0 6px;font-size:13px;letter-spacing:.08em;color:#ffe14a}',
+    '#demoov .demo-grid{display:flex;flex-wrap:wrap;gap:6px}',
+    '#demoov .demo-grid button{flex:1 1 140px;min-height:42px;border-radius:10px;padding:5px 7px;text-align:left;',
+    'background:#2a2410;border:1px solid #ffe14a;color:#fff;box-shadow:none}',
+    '#demoov .demo-grid b{display:block;font-size:13px;color:#ffe14a}',
+    '#demoov .demo-grid small{display:block;font:600 10px/1.25 Arial,sans-serif;color:#f3e7b0}',
+    '#demoov .demo-card{max-height:calc(100dvh - 16px);overflow:auto}#demoov .demo-secs{padding-bottom:8px}#demoov .demo-close{display:block;margin:8px auto 0;position:sticky;bottom:0;z-index:2}'
+  ].join('');
+  document.head.appendChild(style);
+
+  const btn = document.createElement('button');
+  btn.id = 'demoBtn';
+  btn.type = 'button';
+  btn.innerHTML = '<b>DEMO</b><small></small>';
+  document.body.appendChild(btn);
+
+  const ov = document.createElement('div');
+  ov.className = 'ov';
+  ov.id = 'demoov';
+  ov.innerHTML = '<div class="card demo-card"><h2></h2><p class="demo-sub"></p><p class="demo-purpose"></p><div class="demo-secs"></div><button type="button" class="cta alt demo-close"></button></div>';
+  document.body.appendChild(ov);
+
+  function demoTexts() {
+    const L = DEMO_COPY[demoLang()];
+    btn.querySelector('small').textContent = L.tag;
+    ov.querySelector('h2').textContent = L.title;
+    ov.querySelector('.demo-sub').textContent = L.sub;
+    ov.querySelector('.demo-purpose').textContent = L.purpose;
+    ov.querySelector('.demo-close').textContent = L.close;
+    const host = ov.querySelector('.demo-secs');
+    host.innerHTML = '';
+    DEMO_SECTIONS.forEach(sec => {
+      const h = document.createElement('h3');
+      h.textContent = L[sec.id];
+      const grid = document.createElement('div');
+      grid.className = 'demo-grid';
+      sec.items.forEach(item => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.dataset.demo = item[0];
+        const title = document.createElement('b');
+        title.textContent = demoLang() === 'en' ? item[2] : item[1];
+        const sub = document.createElement('small');
+        sub.textContent = demoLang() === 'en' ? item[1] : item[2];
+        b.appendChild(title);
+        b.appendChild(sub);
+        b.addEventListener('click', () => { demoRun(item[0]); });
+        grid.appendChild(b);
+      });
+      host.appendChild(h);
+      host.appendChild(grid);
+    });
+  }
+
+  function demoLocked() {
+    if (!BOOTED || S.busy) return true;
+    const open = document.querySelector('.ov.on');
+    return !!(open && open.id !== 'demoov');
+  }
+
+  function playSrc(src, title) {
+    return new Promise(res => {
+      const o = $('#clipov'), v = $('#clipVid');
+      let done = false, tm = 0;
+      const fin = () => { if (done) return; done = true; clearTimeout(tm); try { v.pause(); } catch (e) {} o.classList.remove('on'); o.onclick = null; v.onended = null; v.onerror = null; res(); };
+      $('#clipT').textContent = title || '';
+      iosSafe(v);
+      if (v.getAttribute('src') !== src) v.src = src;
+      try { v.currentTime = 0; } catch (e) {}
+      o.classList.add('on', 'skip');
+      v.onended = fin;
+      v.onerror = fin;
+      o.onclick = fin;
+      tm = setTimeout(fin, 8000);
+      const pr = v.play();
+      if (pr && pr.catch) pr.catch(() => setTimeout(fin, 900));
+    });
+  }
+
+  function findSpin(pred, extra) {
+    let res = null, k = 0;
+    const opt = Object.assign({ mode: 'base' }, extra || {});
+    do { res = GE.spin(opt); } while (res && !pred(res) && ++k < 250000);
+    return pred(res) ? res : null;
+  }
+
+  async function demoSpin(pred, extra, mode, gm) {
+    const res = findSpin(pred, extra);
+    if (!res) { toast(demoLang() === 'en' ? 'NOT FOUND' : 'NO ENCONTRADO'); return; }
+    S.busy = true; ui();
+    try {
+      await play(res, mode || 'base', gm || 0, 0);
+      if (res.retrig) toast(fill(t('more'), { n: GE.CFG[mode === 'vitrina' ? 'vitrina' : 'buffet'].retrig }), 1400);
+    } finally {
+      S.busy = false; ui();
+    }
+  }
+
+  async function demoFs(show, rich, sup, retrig) {
+    const bal = S.bal, turbo = S.turbo;
+    S.busy = true; S.auto = false; S.turbo = true; ui();
+    const orig = GE.spin;
+    if (retrig) {
+      let once = true;
+      GE.spin = function (o) {
+        if (once && o && o.mode === 'free') {
+          once = false;
+          let r, k = 0;
+          do { r = orig(o); } while (r && !r.retrig && ++k < 80000);
+          return r;
+        }
+        return orig(o);
+      };
+    }
+    try { await freeSpins(show, !!rich, !!sup); }
+    finally { GE.spin = orig; S.bal = bal; S.turbo = turbo; S.busy = false; ui(); }
+  }
+
+  async function demoCob(kind) {
+    const win = Math.round(bet() * 50 * 100) / 100;
+    if (kind === 'bust') S.rigCrash = 1.02;
+    if (kind === 'win') S.rigCrash = 40;
+    const p = cobrar(win);
+    if (kind === 'bust' || kind === 'win') {
+      await new Promise(res => {
+        const t0 = performance.now();
+        const id = setInterval(() => {
+          const box = document.querySelector('#cobov');
+          if (!box) { clearInterval(id); res(); return; }
+          if (box.classList.contains('on') && !box.classList.contains('run') && !box.classList.contains('end')) {
+            const all = box.querySelector('[data-a="all"]');
+            if (all) all.click();
+          }
+          if (kind === 'win' && box.classList.contains('run')) {
+            const m = parseFloat(document.querySelector('#cobM').textContent) || 0;
+            if (m >= 6) { const go = document.querySelector('#cobGo'); if (go) go.click(); clearInterval(id); res(); }
+          }
+          if (kind === 'bust' && box.classList.contains('end')) { clearInterval(id); res(); }
+          if (performance.now() - t0 > 20000) { clearInterval(id); res(); }
+        }, 80);
+      });
+    }
+    await p;
+  }
+
+  async function demoChomp() {
+    S.busy = true; ui();
+    try {
+      setPose('chomp', 'bounce');
+      $('#eatB').textContent = 'x8';
+      $('#eat').classList.add('on');
+      const nm = $('#nam'); nm.classList.remove('on'); void nm.offsetWidth; nm.classList.add('on');
+      await sleep(1300);
+      $('#eat').classList.remove('on');
+      setPose('idle', null);
+    } finally { S.busy = false; ui(); }
+  }
+
+  async function demoTotal() {
+    splitLetters($('#fsEndT'), t('fsEnd'));
+    $('#fst').textContent = fmt(bet() * 50);
+    $('#fsx').textContent = 'DEMO · 50x';
+    $('#riskB').style.display = 'none';
+    await ask('fsout');
+  }
+
+  const DEMO_ACT = {
+    'intro': () => playSrc(ASSETS.introVideo, demoLang() === 'en' ? 'Show intro' : 'Intro del show'),
+    'introLoop': () => playSrc(ASSETS.introLoop, demoLang() === 'en' ? 'Intro loop' : 'Intro en bucle'),
+    'chomp': () => demoChomp(),
+    'sc4': () => demoSpin(r => r.scatters.length === 4 && r.trigger),
+    'sc5': () => demoSpin(r => r.scatters.length === 5),
+    'sc6': () => demoSpin(r => r.scatters.length === 6),
+    'tumble': () => demoSpin(r => r.steps.length >= 3 && !r.trigger),
+    'eat': () => demoSpin(r => r.baseWin > 0 && r.mults.length >= 1 && !r.trigger && !r.feature),
+    'throw': () => demoSpin(r => r.feature && r.feature.type === 'throw' && r.baseWin > 0, { force: { feature: 'throw', n: 2 } }),
+    'clear': () => demoSpin(r => r.feature && r.feature.type === 'clear' && r.baseWin > 0, { force: { feature: 'clear' } }),
+    'hungerSpin': async () => { const prev = hGet(); setHunger(GE.CFG.hunger.cap); try { await demoSpin(() => true, null); } catch (e) {} 
+      /* hungerSpin is the real full-meter spin */
+    },
+    'retrigSpin': () => demoSpin(r => r.retrig, { mode: 'free', show: 'buffet', gmult: 4 }, 'buffet', 4),
+    'merge': () => {
+      const sticky = [];
+      for (let i = 0; i < GE.CFG.vitrina.cap; i++) sticky.push({ c: i % 6, r: 0, v: 4 + i });
+      return demoSpin(r => r.merges && r.merges.length, { mode: 'free', show: 'vitrina', gmult: 12, sticky: sticky }, 'vitrina', 12);
+    },
+    'fs:buffet': () => demoFs('buffet', false, false, false),
+    'fs:vitrina': () => demoFs('vitrina', false, false, false),
+    'fs:buffet:super': () => demoFs('buffet', true, true, false),
+    'fs:vitrina:super': () => demoFs('vitrina', true, true, false),
+    'fs:retrigger': () => demoFs('buffet', false, false, true),
+    'pick': async () => { const choice = await pickShow(false); if (choice) await demoFs(choice, false, false, false); },
+    'big:25': () => bigWin(bet() * 25, false),
+    'big:60': () => bigWin(bet() * 60, false),
+    'big:120': () => bigWin(bet() * 120, false),
+    'max': () => maxWin(bet() * GE.CFG.cap),
+    'total': () => demoTotal(),
+    'cob:sample': () => cobrar(Math.round(bet() * 50 * 100) / 100),
+    'cob:bust': () => demoCob('bust'),
+    'cob:win': () => demoCob('win')
+  };
+
+  async function demoRun(key) {
+    if (demoLocked()) { toast(demoL('busy')); return; }
+    ov.classList.remove('on');
+    const bal = S.bal;
+    try {
+      if (key.indexOf('clip:') === 0) await playClip(key.slice(5), demoLang() === 'en' ? key.slice(5) : key.slice(5), 8000);
+      else if (DEMO_ACT[key]) await DEMO_ACT[key]();
+    } finally {
+      S.bal = bal;
+      ui();
+    }
+  }
+
+  /* hunger-full uses the engine helper, not a normal spin loop */
+  DEMO_ACT.hungerSpin = async () => {
+    const prev = hGet();
+    hSet(GE.CFG.hunger.cap);
+    S.busy = true; ui();
+    try {
+      const res = GE.hungerSpin({});
+      await play(res, 'base', 0, 0);
+    } finally {
+      hSet(prev);
+      S.busy = false; ui();
+    }
+  };
+
+  btn.addEventListener('click', () => {
+    if (demoLocked()) { toast(demoL('busy')); return; }
+    demoTexts();
+    ov.classList.add('on');
+  });
+  ov.querySelector('.demo-close').addEventListener('click', () => ov.classList.remove('on'));
+  const langBtn = document.getElementById('lang');
+  const prevLang = langBtn.onclick;
+  langBtn.onclick = function () { if (prevLang) prevLang(); demoTexts(); };
+  demoTexts();
+}
 })();
+
+
 </script>
 <script>
 </script>
@@ -1386,6 +1726,8 @@ Promise.all([preload(),fontP]).then(async()=>{
     window.__fitLayout = run;
   }
   start();
+
+
 })();
 </script>
 </body>
