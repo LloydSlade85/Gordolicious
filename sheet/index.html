@@ -147,12 +147,6 @@ figcaption{margin-top:10px; text-align:center; font-size:13.5px; color:var(--lav
 .callout{border:1px solid var(--yellow); border-left:5px solid var(--yellow); background:rgba(255,225,74,.08); border-radius:10px; padding:12px 16px; margin:0 0 18px}
 .callout b{color:var(--yellow)}
 
-/* open items */
-.items{list-style:none; margin:0 0 20px; padding:0; display:grid; gap:10px}
-.items li{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--red); border-radius:10px; padding:12px 16px}
-.items .t{font-weight:900; color:#fff}
-.pill{font-weight:900; font-size:13px; color:var(--yellow); border:1px solid rgba(255,225,74,.6); border-radius:999px; padding:2px 10px; white-space:nowrap}
-
 /* play section */
 .play{background:
   radial-gradient(800px 400px at 50% 0%, rgba(154,82,255,.35), transparent 70%),
@@ -211,7 +205,6 @@ footer .tm{height:20px}
   .console{max-width:340px; border-radius:34px; padding:10px}
   .console iframe{display:none}
   .poster{display:block}
-  .items li{grid-template-columns:minmax(0,1fr) auto}
 }
 @media (max-width:400px){
   .stats{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
@@ -251,7 +244,6 @@ footer .tm{height:20px}
   .cta{flex-wrap:nowrap}
   .hero .phone{max-width:62mm}
   footer .wrap{flex-direction:row}
-  .items{break-inside:avoid; page-break-inside:avoid}
   html,body{background:var(--navy) !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; font-size:10pt; line-height:1.45}
   .nav{display:none !important}
   .wrap{max-width:none; padding:0 10mm}
@@ -291,9 +283,8 @@ footer .tm{height:20px}
   figcaption{font-size:8pt; margin-top:1.5mm}
   .shots{gap:4mm}
   .note,.demo-note{font-size:8.5pt}
-  .items li{padding:2mm 3.5mm}
   /* keep blocks intact */
-  figure,.card,.feat,.stat,.sym,.steps li,.items li,.callout,.kv,.stats,tr,.tbl,.console,.print-play,.sec-h{break-inside:avoid; page-break-inside:avoid}
+  figure,.card,.feat,.stat,.sym,.steps li,.callout,.kv,.stats,tr,.tbl,.console,.print-play,.sec-h{break-inside:avoid; page-break-inside:avoid}
   h2,h3,.sec-h{break-after:avoid; page-break-after:avoid}
   p{orphans:3; widows:3}
   .keep{break-inside:avoid; page-break-inside:avoid}
@@ -363,7 +354,6 @@ footer .tm{height:20px}
     <a href="#maths">RTP &amp; maths</a>
     <a href="#technical">Technical</a>
     <a href="#brand">Brand</a>
-    <a href="#open-items">Open items</a>
   </div>
 </nav>
 
@@ -372,7 +362,7 @@ footer .tm{height:20px}
     <div>
       <div class="eyebrow">Game sheet · Kaamos Studios for Team México</div>
       <img class="hero-logo" src="assets/logo.webp" alt="Gordolicious logo">
-      <p class="summary">Game sheet for the Gordolicious slot by Kaamos Studios for Team México: overview, every mechanic and feature, symbol paytable, bonus, Cobrar, maths and open items. Screenshots from the playable demo build, 17 Dec 2026.</p>
+      <p class="summary">Game sheet for the Gordolicious slot by Kaamos Studios for Team México: overview, every mechanic and feature, symbol paytable, bonus, Cobrar and maths. Screenshots from the playable demo build, 17 Dec 2026.</p>
       <p class="lead"><strong>Giros Gratis (Free Spins).</strong> A 6x5 scatter-pays slot with tumbles, starring Gordo, Team México's influencer, in a purple, pink and yellow neon donut shop.</p>
       <p>Spanish (Mexico) first, with an English toggle. Built by Kaamos Studios as a second product in the Gordolicious brand, alongside the original Gordolicious crash game by TEAMMÉXICO.mx.</p>
       <div class="cta">
@@ -683,22 +673,6 @@ footer .tm{height:20px}
       <p>The slot keeps the Gordolicious donut theme and brings back the crash game's cash-out moment as Cobrar. Its tone matches Team México's informal Mexican style, as in "¡Métele y gana, campeón!".</p>
       <p>The slot logo and the crash game logo are different designs. Whether to match them or add the "By TEAMMÉXICO.mx" line is open: [TBC].</p>
     </div>
-  </div>
-</section>
-
-<section id="open-items">
-  <div class="wrap">
-    <div class="sec-h"><span class="num">14</span><h2>Open items</h2></div>
-    <ul class="items">
-      <li><div><span class="t">Certified maths.</span> Maths model to the agreed specification, large-scale verification and test lab certification.</div><span class="pill">[TBC]</span></li>
-      <li><div><span class="t">Mexico compliance.</span> Check of minimum RTP, bonus buy, gamble features, max win disclosure and persistent meter state against Mexican rules.</div><span class="pill">[TBC]</span></li>
-      <li><div><span class="t">Default RTP build.</span> Which of 96%, 95% or 94% Team México wants as default.</div><span class="pill">[TBC]</span></li>
-      <li><div><span class="t">Bet limits.</span> Final minimum and maximum bets in MXN.</div><span class="pill">[TBC]</span></li>
-      <li><div><span class="t">Release and branding.</span> Kaamos Studios title or Team México white label, and the logo lockup.</div><span class="pill">[TBC]</span></li>
-      <li><div><span class="t">Launch scope.</span> Whether all new mechanics and the opening intro are in the first release.</div><span class="pill">[TBC]</span></li>
-      <li><div><span class="t">Test lab and standard.</span> Which lab certifies the game, and to which standard.</div><span class="pill">[TBC]</span></li>
-    </ul>
-    <p class="note">Sources: Gordolicious game design and maths specification (17 Dec 2026), the live demo build at <a href="https://lloydslade85.github.io/Gordolicious/">lloydslade85.github.io/Gordolicious</a>, and demo simulation results (17 Dec 2026). Status as of 17 Dec 2026.</p>
   </div>
 </section>
 
