@@ -5,7 +5,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23ff4fb8'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#1a0636">
-<title>Gordolicious · El Show del Gordo — Kaamos Studios demo</title>
+<title>Gordolicious — Kaamos Studios demo</title>
 <script>
 /* =====================================================================
    ASSET MAP — every image the game uses lives here (paths relative to this file).
@@ -762,16 +762,16 @@ const SPR=['#ff4fb8','#ffe14a','#4fd8ff','#8cff8a','#ffffff','#b46bff','#ff8a1f'
 const MOUTH={idle:[.5,.36],watch:[.5,.36],hype:[.5,.33],chomp:[.5,.375],standin:[.5,.56]};
 const T={
  es:{bal:'SALDO',win:'GANANCIA',bet:'APUESTA MXN',spin:'GIRAR',fsLeft:'GIROS GRATIS',fsWin:'GANANCIA',mult:'MULTI',note:'DEMO · CRÉDITOS DE DEMOSTRACIÓN · SIN DINERO REAL · 18+',
-  fsTitle:'¡EL SHOW DEL GORDO!',fsSpins:'GIROS GRATIS',fsDesc:'',start:'EMPEZAR',
+  fsTitle:'¡GIROS GRATIS!',fsSpins:'GIROS GRATIS',fsDesc:'',start:'EMPEZAR',
   fsDescB:'BUFFET: cada dona que se come el Gordo se suma al multiplicador y no se reinicia. Se aplica en premios donde cae una dona nueva.',
-  fsDescV:'VITRINA: las donas se quedan pegadas todo el show. Cada premio se multiplica por la suma de todas.',
-  fsEnd:'¡SE ACABÓ EL SHOW!',fsYou:'GANASTE',cont:'CONTINUAR',buyT:'COMPRAR BONO',cancel:'CANCELAR',
-  buyStd:'ESTÁNDAR',buyStdD:'El show completo. Tú eliges Buffet o Vitrina.',buySupD:'Buffet arrancando con x{g} o Vitrina con 2 donas ya pegadas.',buySup:'SÚPER',
+  fsDescV:'VITRINA: las donas se quedan pegadas en todo el bonus. Cada premio se multiplica por la suma de todas.',
+  fsEnd:'¡TOTAL DEL BONUS!',fsYou:'GANASTE',cont:'CONTINUAR',buyT:'COMPRAR BONO',cancel:'CANCELAR',
+  buyStd:'ESTÁNDAR',buyStdD:'El bonus completo. Tú eliges Buffet o Vitrina.',buySupD:'Buffet arrancando con x{g} o Vitrina con 2 donas ya pegadas.',buySup:'SÚPER',
   infoT:'TABLA DE PAGOS',close:'CERRAR',buy:'COMPRAR BONO',spins:'giros',more:'+{n} GIROS GRATIS',nofunds:'SALDO INSUFICIENTE',nam:'¡ÑAM!',slogan:'¡Cómele, campeón!',
   bw:['¡GRAN GANANCIA!','¡MEGA GANANCIA!','¡ÉPICA GANANCIA!'],maxw:'¡GANANCIA MÁXIMA!',
   ante:'APUESTA EXTRA',anteOn:'EXTRA ACTIVA',noBuyAnte:'Sin compras con apuesta extra',
   hungerT:'HAMBRE',throwT:'¡LANZAMIENTO!',clearT:'¡LIMPIEZA!',hungerFull:'¡EL GORDO TIENE HAMBRE!',hungerGo:'¡A COMER! PREMIO SEGURO',
-  pickT:'¡ELIGE TU SHOW!',pickSub:'Mismo RTP, distinta emoción.',pickSup:'Súper bono: arrancas con ventaja.',
+  pickT:'¡ELIGE TU BONUS!',pickSub:'Mismo RTP, distinta emoción.',pickSup:'Súper bono: arrancas con ventaja.',
   pkBuf:'Multiplicador que crece con cada dona y nunca se reinicia. +5 giros con 3 Gordos.',pkBufS:'Arrancas con x{g} ya ganado. El multiplicador sigue creciendo.',
   pkVit:'Las donas se pegan y multiplican cada premio. Más salvaje. +3 giros con 3 Gordos.',pkVitS:'Arrancas con 2 donas ya pegadas en la vitrina.',
   risk:'ARRIESGAR',cobT:'¡COBRAR!',cobD:'Opcional: arriesga tu premio en un multiplicador que sube. Cobra antes de que se caiga.',cobHalf:'LA MITAD',cobAll:'TODO',cobNo:'NO, GRACIAS',cobCash:'¡COBRAR!',cobStake:'EN JUEGO',cobBust:'¡SE CAYÓ!',cobWin:'¡COBRASTE!',cobKeep:'TE QUEDAS CON',
@@ -780,32 +780,32 @@ const T={
    throw:['Lanzamiento','El Gordo lanzó donas doradas al tablero.'],clear:['Limpieza','El Gordo se comió los dulces de uno o dos tipos. ¡Caen nuevos!'],
    hunger:['Medidor de hambre','Cada dona que se come lo llena. Se guarda por apuesta. Lleno = premio seguro.'],
    hungerFull:['¡Lleno!','Este giro trae lanzamiento con premio garantizado.'],
-   ante:['Apuesta extra','+25% por giro y doble probabilidad de show. Pagos sobre la apuesta base. Sin compras.'],
+   ante:['Apuesta extra','+25% por giro y doble probabilidad de giros gratis. Pagos sobre la apuesta base. Sin compras.'],
    buy:['Dos bonos','Estándar 100x o Súper 300x con ventaja.'],pick:['Tú eliges','Buffet es más estable. Vitrina es más salvaje. Mismo RTP.'],
-   buffet:['Buffet','El multiplicador no se reinicia en todo el show.'],vitrina:['Vitrina','Esta dona se queda pegada. Cada premio se multiplica por la suma.'],
-   cobrar:['Cobrar','Siempre opcional. Si se cae antes de cobrar, pierdes lo apostado.'],scatter:['Gordos','4, 5 o 6 Gordos pagan 3x, 5x o 100x y abren el show.'],
+   buffet:['Buffet','El multiplicador no se reinicia en todo el bonus.'],vitrina:['Vitrina','Esta dona se queda pegada. Cada premio se multiplica por la suma.'],
+   cobrar:['Cobrar','Siempre opcional. Si se cae antes de cobrar, pierdes lo apostado.'],scatter:['Gordos','4, 5 o 6 Gordos pagan 3x, 5x o 100x y abren los giros gratis.'],
    rtp:['RTP','Retorno teórico al jugador. El operador elige 96, 95 o 94.']},
   rules:['<b>Paga en cualquier lugar.</b> 8 o más símbolos iguales en cualquier posición pagan. Los ganadores revientan y caen nuevos (cascadas).',
    '<b>Donas multiplicadoras.</b> De x2 a x100. Se quedan hasta que terminan las cascadas. Si el giro paga, el Gordo se las come y la suma multiplica el premio. Sin premio no hacen nada.',
    '<b>Gordo al ataque.</b> En cualquier giro el Gordo puede lanzar de 1 a 3 donas doradas, o limpiar los dulces bajos de uno o dos tipos para que caigan nuevos.',
    '<b>Medidor de hambre.</b> Cada dona que se come lo llena. Se guarda por nivel de apuesta. Lleno: el siguiente giro es un lanzamiento con premio garantizado.',
-   '<b>Apuesta extra.</b> +25% por giro, doble probabilidad de show. Pagos sobre la apuesta base. Desactiva las compras.',
-   '<b>El Show del Gordo.</b> 4, 5 o 6 Gordos pagan 3x, 5x o 100x y abren el show. Eliges: <b>Buffet</b> (15 giros, multiplicador que nunca se reinicia, se aplica cuando cae una dona nueva en un premio, +5 con 3 Gordos) o <b>Vitrina</b> (8 giros, las donas se pegan y cada premio se multiplica por su suma, +3 con 3 Gordos).',
-   '<b>Cobrar.</b> Al final del show puedes arriesgar todo o la mitad en un multiplicador que sube. Cobra antes de que se caiga. Siempre opcional.',
-   '<b>Compras.</b> Estándar 100x (eliges show). Súper 300x (Buffet con multiplicador inicial o Vitrina con 2 donas pegadas).',
+   '<b>Apuesta extra.</b> +25% por giro, doble probabilidad de giros gratis. Pagos sobre la apuesta base. Desactiva las compras.',
+   '<b>Giros gratis.</b> 4, 5 o 6 Gordos pagan 3x, 5x o 100x y abren el bonus. Eliges: <b>Buffet</b> (15 giros, multiplicador que nunca se reinicia, se aplica cuando cae una dona nueva en un premio, +5 con 3 Gordos) o <b>Vitrina</b> (8 giros, las donas se pegan y cada premio se multiplica por su suma, +3 con 3 Gordos).',
+   '<b>Cobrar.</b> Al final del bonus puedes arriesgar todo o la mitad en un multiplicador que sube. Cobra antes de que se caiga. Siempre opcional.',
+   '<b>Compras.</b> Estándar 100x (eliges el bonus). Súper 300x (Buffet con multiplicador inicial o Vitrina con 2 donas pegadas).',
    'Ganancia máxima: 5,000x la apuesta. Demo: matemática ilustrativa sin certificar (RTP simulado aprox. {rtp}%). Créditos de demostración, sin dinero real. 18+.'],
   h:['Símbolos','Reglas'],gH:'ALTOS',gM:'MEDIOS',gL:'BAJOS'},
  en:{bal:'BALANCE',win:'WIN',bet:'BET MXN',spin:'SPIN',fsLeft:'FREE SPINS',fsWin:'WIN',mult:'MULTI',note:'DEMO · DEMO CREDITS · NO REAL MONEY · 18+',
-  fsTitle:'¡EL SHOW DEL GORDO!',fsSpins:'FREE SPINS',fsDesc:'',start:'START',
+  fsTitle:'FREE SPINS!',fsSpins:'FREE SPINS',fsDesc:'',start:'START',
   fsDescB:'BUFFET: every donut Gordo eats joins the multiplier, which never resets. It applies on wins where a new donut lands.',
-  fsDescV:'VITRINA: donuts stick for the whole show. Every win is multiplied by their sum.',
-  fsEnd:'SHOW OVER!',fsYou:'YOU WON',cont:'CONTINUE',buyT:'BUY BONUS',cancel:'CANCEL',
-  buyStd:'STANDARD',buyStdD:'The full show. You pick Buffet or Vitrina.',buySupD:'Buffet starting at x{g}, or Vitrina with 2 donuts already stuck.',buySup:'SUPER',
+  fsDescV:'VITRINA: donuts stick for the whole bonus. Every win is multiplied by their sum.',
+  fsEnd:'BONUS TOTAL!',fsYou:'YOU WON',cont:'CONTINUE',buyT:'BUY BONUS',cancel:'CANCEL',
+  buyStd:'STANDARD',buyStdD:'The full bonus. You pick Buffet or Vitrina.',buySupD:'Buffet starting at x{g}, or Vitrina with 2 donuts already stuck.',buySup:'SUPER',
   infoT:'PAYTABLE',close:'CLOSE',buy:'BUY BONUS',spins:'spins',more:'+{n} FREE SPINS',nofunds:'INSUFFICIENT BALANCE',nam:'NOM!',slogan:'¡Cómele, campeón!',
   bw:['BIG WIN!','MEGA WIN!','EPIC WIN!'],maxw:'MAX WIN!',
   ante:'ANTE BET',anteOn:'ANTE ON',noBuyAnte:'No buys with ante bet',
   hungerT:'HUNGER',throwT:'THROW!',clearT:'CLEAR-OUT!',hungerFull:'GORDO IS HUNGRY!',hungerGo:'FEEDING TIME! SURE WIN',
-  pickT:'PICK YOUR SHOW!',pickSub:'Same RTP, different thrill.',pickSup:'Super bonus: you start ahead.',
+  pickT:'PICK YOUR BONUS!',pickSub:'Same RTP, different thrill.',pickSup:'Super bonus: you start ahead.',
   pkBuf:'A multiplier that grows with every donut and never resets. +5 spins on 3 Gordos.',pkBufS:'Start with x{g} banked. The multiplier keeps growing.',
   pkVit:'Donuts stick and multiply every win. Wilder. +3 spins on 3 Gordos.',pkVitS:'Start with 2 donuts already stuck.',
   risk:'GAMBLE',cobT:'¡COBRAR!',cobD:'Optional: risk your win on a rising multiplier. Cash out before it crashes.',cobHalf:'HALF',cobAll:'ALL',cobNo:'NO THANKS',cobCash:'CASH OUT!',cobStake:'AT STAKE',cobBust:'CRASHED!',cobWin:'CASHED OUT!',cobKeep:'YOU KEEP',
@@ -816,17 +816,17 @@ const T={
    hungerFull:['Full!','This spin is a Throw with a guaranteed win.'],
    ante:['Ante bet','+25% per spin, double bonus chance. Pays on the base bet. No buys.'],
    buy:['Two buys','Standard 100x or Super 300x with a head start.'],pick:['Your pick','Buffet is steadier. Vitrina is wilder. Same RTP.'],
-   buffet:['Buffet','The multiplier never resets during the show.'],vitrina:['Vitrina','This donut stays stuck. Every win is multiplied by the sum.'],
-   cobrar:['Cobrar','Always optional. If it crashes before you cash out, you lose the stake.'],scatter:['Gordos','4, 5 or 6 Gordos pay 3x, 5x or 100x and open the show.'],
+   buffet:['Buffet','The multiplier never resets during the bonus.'],vitrina:['Vitrina','This donut stays stuck. Every win is multiplied by the sum.'],
+   cobrar:['Cobrar','Always optional. If it crashes before you cash out, you lose the stake.'],scatter:['Gordos','4, 5 or 6 Gordos pay 3x, 5x or 100x and open the free spins.'],
    rtp:['RTP','Theoretical return to player. The operator picks 96, 95 or 94.']},
   rules:['<b>Pays anywhere.</b> 8 or more matching symbols anywhere pay. Winners burst and new ones drop in (tumbles).',
    '<b>Multiplier donuts.</b> x2 to x100. They stay until the tumbles end. If the spin wins, Gordo eats them and their sum multiplies the win. No win, no effect.',
    '<b>Gordo feature.</b> On any spin Gordo may throw 1 to 3 golden donuts, or clear out all low symbols of one or two types so new ones drop in.',
    '<b>Hunger meter.</b> Every donut he eats fills it. Saved per bet level. When full, the next spin is a Throw with a guaranteed win.',
    '<b>Ante bet.</b> +25% per spin, double bonus chance. Pays on the base bet. Disables buys.',
-   '<b>El Show del Gordo.</b> 4, 5 or 6 Gordos pay 3x, 5x or 100x and open the show. Pick <b>Buffet</b> (15 spins, never-resetting multiplier applied on wins where a new donut lands, +5 on 3 Gordos) or <b>Vitrina</b> (8 spins, donuts stick and every win is multiplied by their sum, +3 on 3 Gordos).',
-   '<b>Cobrar.</b> After the show you may risk all or half of the win on a rising multiplier. Cash out before it crashes. Always optional.',
-   '<b>Buys.</b> Standard 100x (pick your show). Super 300x (Buffet with a starting multiplier or Vitrina with 2 stuck donuts).',
+   '<b>Free spins.</b> 4, 5 or 6 Gordos pay 3x, 5x or 100x and open the bonus. Pick <b>Buffet</b> (15 spins, never-resetting multiplier applied on wins where a new donut lands, +5 on 3 Gordos) or <b>Vitrina</b> (8 spins, donuts stick and every win is multiplied by their sum, +3 on 3 Gordos).',
+   '<b>Cobrar.</b> After the bonus you may risk all or half of the win on a rising multiplier. Cash out before it crashes. Always optional.',
+   '<b>Buys.</b> Standard 100x (pick your bonus). Super 300x (Buffet with a starting multiplier or Vitrina with 2 stuck donuts).',
    'Max win: 5,000x bet. Demo: illustrative maths, not certified (simulated RTP approx. {rtp}%). Demo credits, no real money. 18+.'],
   h:['Symbols','Rules'],gH:'HIGH',gM:'MID',gL:'LOW'}
 };
@@ -1144,7 +1144,7 @@ const sfx={
   click(){sfxCue('sfx_click','click');}, toggle(){sfxCue('sfx_toggle','click');}, tick(){sfxCue('sfx_cobrar_tick','tick');},
   betUp(){sfxCue('sfx_bet_up','click');}, betDn(){sfxCue('sfx_bet_down','click');},
   buyOpen(){sfxCue('sfx_buy_open','click');}, buyOk(){sfxCue('sfx_buy_confirm','click');},
-  pick(){sfxCue('sfx_pick_show','click'); voice('vo_show');}, pickSel(){sfxCue('sfx_pick_select','click');},
+  pick(){sfxCue('sfx_pick_show','click');}, pickSel(){sfxCue('sfx_pick_select','click');},
   cascade(){sfxCue('sfx_cascade_drop','land',2);}, golden(){sfxCue('sfx_golden_land','land',4);},
   multLand(){sfxCue('sfx_mult_land','land',4);}, multUp(){sfxCue('sfx_mult_up','win',2);},
   hunger(){sfxCue('sfx_hunger_tick','land',5);}, hungerFull(){sfxCue('sfx_hunger_full','big'); voice('vo_hambrellena');},
@@ -1805,7 +1805,7 @@ if (DEMO_TOOLS) {
     { id: 'anim', items: [
       ['clip:opening', 'Apertura', 'Opening clip'],
       ['clip:scatter', 'Disparo', 'Scatter clip'],
-      ['intro', 'Intro del show', 'Show intro'],
+      ['intro', 'Intro del bonus', 'Bonus intro'],
       ['introLoop', 'Intro en bucle', 'Intro loop'],
       ['chomp', 'Ñam', 'Chomp'],
       ['clip:throw', 'Donas doradas', 'Throw clip'],
@@ -1835,15 +1835,15 @@ if (DEMO_TOOLS) {
       ['fs:vitrina', 'Vitrina', 'Free spins · Vitrina'],
       ['fs:buffet:super', 'Súper Buffet', 'Super Buffet'],
       ['fs:vitrina:super', 'Súper Vitrina', 'Super Vitrina'],
-      ['pick', 'Elige tu show', 'Pick your show'],
-      ['fs:retrigger', 'Retrigger en el show', 'Retrigger during the show']
+      ['pick', 'Elige tu bonus', 'Pick your bonus'],
+      ['fs:retrigger', 'Retrigger en el bonus', 'Retrigger during the bonus']
     ]},
     { id: 'prizes', items: [
       ['big:25', 'Gran ganancia', 'Big win'],
       ['big:60', 'Mega ganancia', 'Mega win'],
       ['big:120', 'Épica', 'Epic win'],
       ['max', 'Max win', 'Max win clip + banner'],
-      ['total', 'Total del show', 'Show-over total screen']
+      ['total', 'Total del bonus', 'Bonus total screen']
     ]},
     { id: 'cob', items: [
       ['cob:sample', 'Ronda de ejemplo · 50x', 'Sample round · 50× bet'],
@@ -2060,7 +2060,7 @@ if (DEMO_TOOLS) {
   }
 
   const DEMO_ACT = {
-    'intro': () => playSrc(ASSETS.introVideo, demoLang() === 'en' ? 'Show intro' : 'Intro del show'),
+    'intro': () => playSrc(ASSETS.introVideo, demoLang() === 'en' ? 'Bonus intro' : 'Intro del bonus'),
     'introLoop': () => playSrc(ASSETS.introLoop, demoLang() === 'en' ? 'Intro loop' : 'Intro en bucle'),
     'chomp': () => demoChomp(),
     'sc4': () => demoSpin(r => r.scatters.length === 4 && r.trigger),
