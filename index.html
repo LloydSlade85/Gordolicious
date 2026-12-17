@@ -374,8 +374,6 @@ footer{flex:none;z-index:2;margin:0 6px;padding:8px 10px calc(8px + env(safe-are
   .card h2{font-size:22px}
   .opt{padding:8px 6px}
   .opt b{font-size:16px}
-  .cobstage{height:120px}
-  #cobM{font-size:40px}
   .picks{width:min(96vw,520px);gap:8px}
   .pk{padding:8px}
   .pk h3{font-size:22px;margin:4px 0 0}
@@ -455,34 +453,79 @@ body.fs #hunger{display:none}
 .pk h3{margin:8px 0 0;font-weight:400;font-size:30px;line-height:1;color:var(--yellow);text-shadow:0 3px 0 #b3197c,0 0 14px rgba(255,79,184,.8)}
 .pkn{font-size:20px;line-height:1.1}.pkn b{font-weight:400;font-size:30px}.pkn small{font-size:13px;color:#ffd0ee}
 .pk p{margin:6px 0 0;font:600 12px/1.35 Arial,sans-serif;color:#f0dcff}
-.cob{max-width:420px;text-align:center}
-.cobstage{position:relative;height:190px;border-radius:18px;overflow:hidden;margin:10px 0;background:radial-gradient(circle at 50% 100%,#ff4fb8 0,#5a1aa8 45%,#12042c 80%);border:3px solid var(--yellow);box-shadow:inset 0 0 30px rgba(0,0,0,.6)}
-.cobstage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;opacity:.7}
-.cob.hasclip .cobstage video{display:block}
-.cobstage::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 30px,rgba(255,255,255,.07) 30px 31px);animation:cobgrid 1s linear infinite paused}
-#cobov.run .cobstage::before{animation-play-state:running}
-@keyframes cobgrid{to{background-position:0 31px}}
-#cobDon{position:absolute;left:50%;bottom:8px;width:58px;transform:translate(-50%,calc(var(--h,0) * -1px)) rotate(calc(var(--h,0) * 4deg));filter:drop-shadow(0 0 10px #ffe14a)}
-#cobM{position:absolute;left:0;right:0;top:34%;font-size:58px;line-height:1;color:#fff;text-shadow:0 4px 0 #b3197c,0 0 22px #ff4fb8;z-index:2}
-#cobM.bust{color:#ff6b6b;text-shadow:0 4px 0 #5a0000,0 0 22px #ff2222;animation:shake .4s}
-#cobM.won{color:var(--yellow);animation:pulse .4s ease-in-out 4 alternate}
-@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-#cobS{position:absolute;left:0;right:0;top:10px;font:700 14px Arial,sans-serif;color:#ffd0ee;z-index:2}
-#cobRun,#cobEnd{display:none}
-#cobov.run #cobPick,#cobov.end #cobPick{display:none}
-#cobov.run #cobRun{display:block}#cobov.end #cobEnd{display:block}
-#cobGo{font-size:26px;height:62px;padding:0 40px}
-#cobR{font-size:34px;color:#fff;text-shadow:0 3px 0 #b3197c}
-.rtps{display:flex;gap:8px;justify-content:center;margin:10px 0}
-.rtps .btn{flex:none;width:76px;height:46px;font-size:20px}
-.clipbox{width:min(88vw,560px);aspect-ratio:var(--car,16/9);max-height:66vh;border-radius:22px;overflow:hidden;border:4px solid var(--yellow);box-shadow:0 0 30px rgba(255,79,184,.9)}
-.clipbox video{width:100%;height:100%;object-fit:cover;display:block}
-#fsout .cta.alt{margin-right:8px}
-.pk .pkart.still{aspect-ratio:4/4.4;background-color:#cfcfd4;background-position:50% 28%;background-size:cover;background-repeat:no-repeat;border:3px solid #ffe14a;box-shadow:inset 0 0 0 3px rgba(0,0,0,.35),0 0 14px rgba(255,225,74,.55)}
-.pkart.still i,.pkart.still::before{display:none}
-#cobov.bust #cobDon{transition:transform .9s cubic-bezier(.5,0,.9,.5),opacity .9s;transform:translate(-50%,260px) rotate(220deg)!important;opacity:.25}
-#cobov.bust .cobstage{animation:shake .4s;box-shadow:inset 0 0 60px rgba(255,30,30,.75)}
-#cobov.bust .cobstage::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,40,40,.35),transparent 70%);animation:fadein .3s}
+#cobov.on{padding:0;align-items:stretch;justify-content:stretch;background:radial-gradient(70% 45% at 70% 78%,rgba(255,79,184,.28),transparent 55%),linear-gradient(180deg,#3a1460 0%,#1a0830 42%,#12061c 100%)}
+#cobStage{position:relative;flex:1;width:100%;height:100%;overflow:hidden}
+#cobHist{position:absolute;z-index:6;top:8px;left:8px;right:8px;display:flex;gap:6px;overflow:auto;pointer-events:none}
+#cobHist b{flex:none;font:700 11px/1 Arial,sans-serif;padding:4px 7px;border-radius:99px;background:rgba(10,0,20,.55);border:1px solid currentColor}
+#cobGraph{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#cobVid{position:absolute;z-index:3;left:2%;bottom:16%;width:min(42vw,300px);height:min(46%,340px);object-fit:contain;object-position:50% 100%;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45));transform-origin:50% 100%}
+#cobov.nerv1 #cobVid{animation:cobShake .45s linear infinite}
+#cobov.nerv2 #cobVid{animation:cobShake .24s linear infinite}
+#cobov.nerv3 #cobVid{animation:cobShake .12s linear infinite}
+@keyframes cobShake{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(-2px,1px) rotate(-.6deg)}50%{transform:translate(3px,-1px) rotate(.7deg)}75%{transform:translate(-3px,0) rotate(-.4deg)}}
+#cobSweat{position:absolute;z-index:4;left:8%;bottom:38%;width:80px;height:50px;pointer-events:none;opacity:0}
+#cobSweat i{position:absolute;width:7px;height:10px;border-radius:50%;background:#9ee7ff;opacity:0}
+#cobov.nerv1 #cobSweat{opacity:.45}#cobov.nerv2 #cobSweat{opacity:.75}#cobov.nerv3 #cobSweat{opacity:1}
+#cobov.nerv1 #cobSweat i,#cobov.nerv2 #cobSweat i,#cobov.nerv3 #cobSweat i{animation:cobDrop 1s linear infinite}
+#cobSweat i:nth-child(1){left:10px;animation-delay:0s}#cobSweat i:nth-child(2){left:28px;animation-delay:.3s}#cobSweat i:nth-child(3){left:46px;animation-delay:.55s}
+@keyframes cobDrop{0%{transform:translateY(0);opacity:0}20%{opacity:.9}100%{transform:translateY(36px);opacity:0}}
+#cobStack{position:absolute;z-index:4;right:6%;left:auto;bottom:18%;width:78px;height:min(52%,420px);display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-start;pointer-events:none}
+#cobStack i{width:64px;height:26px;margin-top:-8px;background:center/contain no-repeat;filter:drop-shadow(0 3px 2px rgba(0,0,0,.45));transform-origin:50% 50%}
+#cobStack i.bite{animation:cobBite .26s ease-in forwards}
+@keyframes cobBite{40%{transform:scale(1.18) translateY(-8px)}100%{transform:scale(.15) translateY(16px);opacity:0}}
+#cobStack.topple i{animation:cobTopple .7s cubic-bezier(.3,.1,.7,1) forwards}
+@keyframes cobTopple{to{transform:translate(64px,48px) rotate(110deg);opacity:.2}}
+.cobcrumb{position:absolute;z-index:5;width:7px;height:7px;border-radius:50%;background:#ffb48a;pointer-events:none;animation:cobCrumb .4s ease-out forwards}
+@keyframes cobCrumb{to{transform:translate(var(--dx),var(--dy));opacity:0}}
+#cobDon{position:absolute;z-index:5;width:34px;height:34px;margin:-17px 0 0 -17px;pointer-events:none;filter:drop-shadow(0 0 8px #ffe14a);display:none}
+#cobov.run #cobDon,#cobov.bust #cobDon{display:block}
+#cobM{position:absolute;z-index:6;left:0;right:0;top:16%;text-align:center;font-size:clamp(64px,18vw,132px);line-height:.9;pointer-events:none;color:#fff;text-shadow:0 6px 0 #3a1460,0 0 24px rgba(255,255,255,.45)}
+#cobM.c2{color:#ffe14a;text-shadow:0 6px 0 #6a4a00,0 0 26px rgba(255,225,74,.85)}
+#cobM.c3{color:#ff4fb8;text-shadow:0 6px 0 #7a0f55,0 0 28px rgba(255,79,184,.9)}
+#cobM.c4{color:#e7d6ff;text-shadow:0 6px 0 #3a1468,0 0 34px #b46bff,0 0 60px #ff4fb8}
+#cobM.punch{animation:cobPunch .18s ease-out}
+@keyframes cobPunch{40%{transform:scale(1.12)}100%{transform:scale(1)}}
+#cobM.bust{color:#ff3344;text-shadow:0 6px 0 #4a0008,0 0 24px #ff2244}
+#cobM.won{color:#ffe14a}
+#cobStamp{position:absolute;z-index:8;left:50%;top:40%;transform:translate(-50%,-50%) scale(0) rotate(-14deg);font-size:clamp(40px,11vw,88px);color:#ff3344;letter-spacing:.04em;text-shadow:0 6px 0 #3a0008,0 0 20px #ff2244;pointer-events:none;border:6px solid #ff3344;padding:.05em .2em;border-radius:12px;background:rgba(40,0,8,.35)}
+#cobStamp.on{animation:cobStamp .4s cubic-bezier(.2,1.5,.4,1) forwards}
+@keyframes cobStamp{to{transform:translate(-50%,-50%) scale(1) rotate(-8deg)}}
+#cobCount{position:absolute;z-index:8;left:0;right:0;top:38%;text-align:center;font-size:clamp(54px,14vw,96px);color:#ffe14a;text-shadow:0 6px 0 #7a0f55,0 0 24px #ff4fb8;display:none;pointer-events:none}
+#cobov.count #cobCount{display:block}
+#cobCount.pop{animation:cobPunch .35s ease-out}
+#cobS{position:absolute;z-index:6;left:0;right:0;top:8%;text-align:center;font:700 13px/1.2 Arial,sans-serif;color:#ffd0ee;pointer-events:none}
+#cobPick{position:absolute;z-index:7;left:50%;bottom:4%;transform:translateX(-50%);width:min(94vw,460px);text-align:center;background:rgba(12,3,24,.94);border:2px solid #ff4fb8;border-radius:18px;padding:10px 10px 12px}
+#cobPick h2{font-size:26px;margin:0}
+#cobPick .cobcontest{margin:2px 0 4px;font:700 12px/1.3 Arial,sans-serif;color:#ffe14a}
+#cobstakes{display:flex;gap:8px;justify-content:center}
+#cobauto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
+#cobauto span{grid-column:1/-1;font:700 11px/1.2 Arial,sans-serif;letter-spacing:.06em;color:#ffd0ee}
+#cobauto button{height:34px;padding:0 6px;border-radius:99px;background:#2a1048;border:1px solid #ffe14a;color:#ffe14a;font-size:13px}
+#cobauto button.on{background:#ffe14a;color:#3a1460}
+#cobauto input{width:64px;height:32px;border-radius:8px;border:1px solid #ff4fb8;background:#12061c;color:#fff;text-align:center;font:inherit}
+#cobRun,#cobEnd{display:none;position:absolute;z-index:7;left:0;right:0;bottom:4%;text-align:center}
+#cobov.run #cobPick,#cobov.count #cobPick,#cobov.end #cobPick{display:none}
+#cobov.run #cobRun,#cobov.end #cobEnd{display:block}
+#cobGo{min-width:min(92vw,420px);height:74px;border-radius:37px;font-size:22px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:0;animation:cobPulse 1s ease-in-out infinite;box-shadow:0 0 24px rgba(255,225,74,.85),0 6px 0 #a84a00}
+#cobGo b{font-size:18px;color:#5a1a00}
+@keyframes cobPulse{50%{transform:scale(1.04);filter:brightness(1.08)}}
+#cobR{font-size:clamp(28px,7vw,44px);color:#fff;text-shadow:0 3px 0 #b3197c;margin-bottom:8px}
+#cobov.shake #cobStage{animation:cobScreen .5s linear}
+@keyframes cobScreen{0%,100%{transform:none}20%{transform:translate(-8px,3px)}40%{transform:translate(7px,-4px)}60%{transform:translate(-5px,2px)}80%{transform:translate(4px,-2px)}}
+@media (max-height:520px){
+  #cobM{top:8%;font-size:clamp(40px,14vh,68px)}
+  #cobVid{height:52%;width:24vw;bottom:8%}
+  #cobStack{height:42%;bottom:10%;width:48px;right:4%;left:auto}
+  #cobStack i{width:48px;height:22px}
+  #cobGo{height:52px;font-size:16px}
+  #cobPick{bottom:2%;padding:6px;max-height:calc(100dvh - 52px);overflow:auto}#cobPick h2{font-size:18px}#cobPick p{margin:2px 0;font-size:12px}.cobstakes .cta{height:34px;margin-top:4px;font-size:14px;padding:0 12px}#cobauto{margin:4px 0}#cobauto button,#cobauto input{height:28px}
+  #cobS{top:4%}
+}
+@media (min-width:900px){
+  #cobVid{width:280px;height:46%}
+  #cobStack{left:300px}
+}
+
 #clipov.skip::after{content:"▶▶";position:absolute;right:18px;bottom:18px;font-size:14px;color:#ffd0ee;opacity:.7}
 </style>
 </head>
@@ -533,10 +576,26 @@ body.fs #hunger{display:none}
  <button class="pk buf" data-a="buffet"><div class="pkart"><video muted playsinline webkit-playsinline loop preload="auto"></video><i></i><i></i><i></i><i></i></div><h3>BUFFET</h3><div class="pkn"><b id="pkBufN">15</b> <small data-t="fsSpins">GIROS GRATIS</small></div><p id="pkBufD"></p></button>
  <button class="pk vit" data-a="vitrina"><div class="pkart"><video muted playsinline webkit-playsinline loop preload="auto"></video><i></i><i></i><i></i><i></i></div><h3>VITRINA</h3><div class="pkn"><b id="pkVitN">8</b> <small data-t="fsSpins">GIROS GRATIS</small></div><p id="pkVitD"></p></button>
 </div></div>
-<div class="ov" id="cobov"><div class="card cob"><h2 data-t="cobT">¡COBRAR!</h2><p data-t="cobD"></p>
- <div class="cobstage"><video id="cobVid" muted playsinline webkit-playsinline loop preload="auto"></video><div id="cobS"></div><div id="cobM">1.00x</div><img id="cobDon" alt=""></div>
- <div id="cobPick"><button class="cta alt" data-a="half" data-t="cobHalf">LA MITAD</button><button class="cta" data-a="all" data-t="cobAll">TODO</button><br><button class="cta alt" data-a="no" data-t="cobNo">NO, GRACIAS</button></div>
- <div id="cobRun"><button class="cta" id="cobGo" data-t="cobCash">¡COBRAR!</button></div>
+<div class="ov" id="cobov"><div id="cobStage">
+ <div id="cobHist"></div>
+ <video id="cobVid" muted playsinline webkit-playsinline preload="auto"></video>
+ <canvas id="cobGraph"></canvas>
+ <div id="cobStack"></div>
+ <img id="cobDon" alt="">
+ <div id="cobSweat"></div>
+ <div id="cobM">1.00x</div>
+ <div id="cobStamp"></div>
+ <div id="cobCount"></div>
+ <div id="cobS"></div>
+ <div id="cobPick">
+  <h2 data-t="cobT">¡COBRAR!</h2>
+  <p class="cobcontest" id="cobContest"></p>
+  <p data-t="cobD"></p>
+  <div class="cobstakes"><button class="cta alt" data-a="half" data-t="cobHalf">LA MITAD</button><button class="cta" data-a="all" data-t="cobAll">TODO</button></div>
+  <div class="cobauto" id="cobauto"><span id="cobAutoL"></span><button type="button" data-auto="1.5">1.5x</button><button type="button" data-auto="2">2x</button><button type="button" data-auto="3">3x</button><button type="button" data-auto="5">5x</button><button type="button" data-auto="10">10x</button><button type="button" data-auto="custom" id="cobAutoCustom"></button><input id="cobCustom" inputmode="decimal" placeholder="x"></div>
+  <button class="cta alt" data-a="no" data-t="cobNo">NO, GRACIAS</button>
+ </div>
+ <div id="cobRun"><button class="cta" id="cobGo"><span data-t="cobCash">¡COBRAR!</span><b id="cobPay"></b></button></div>
  <div id="cobEnd"><div id="cobR"></div><button class="cta" id="cobOk" data-t="cont">CONTINUAR</button></div>
 </div></div>
 <div class="ov" id="setov"><div class="card"><h2 data-t="setT">AJUSTES</h2><p data-t="rtpL"></p><div class="rtps"><button class="btn" data-a="96">96%</button><button class="btn" data-a="95">95%</button><button class="btn" data-a="94">94%</button></div><p id="rtpNote" style="font-size:12px"></p><button class="cta alt" data-a="tips" data-t="tipsR">CONSEJOS</button><button class="cta" data-a="no" data-t="close">CERRAR</button></div></div>
@@ -778,7 +837,7 @@ const SYNTH={spin(){tone(220,.25,'triangle',.06,520)},land(i){tone(140+i*12,.08,
  win(i){[0,4,7].forEach((s,k)=>tone(440*Math.pow(2,(s+i*2)/12),.22,'triangle',.07,0,k*.06))},pop(){tone(700,.12,'sine',.06,180)},
  eat(i){tone(300+i*60,.16,'square',.05,900+i*60)},sc(){[0,3,7,12].forEach((s,k)=>tone(523*Math.pow(2,s/12),.3,'sawtooth',.045,0,k*.09))},
  big(){[0,4,7,12,16].forEach((s,k)=>tone(392*Math.pow(2,s/12),.4,'triangle',.08,0,k*.11))},click(){tone(600,.05,'square',.03)},tick(){tone(1200,.03,'square',.015)},
- fs(){[0,4,7,12,7,12,16].forEach((s,k)=>tone(330*Math.pow(2,s/12),.25,'triangle',.07,0,k*.1))}};
+ fs(){[0,4,7,12,7,12,16].forEach((s,k)=>tone(330*Math.pow(2,s/12),.25,'triangle',.07,0,k*.1))},cobTick(i){tone(480+(i||1)*22,.04,'square',.04,880+(i||1)*40)},cobCash(){[0,4,7,12].forEach((s,k)=>tone(523*Math.pow(2,s/12),.2,'triangle',.07,0,k*.05))},cobCrash(){tone(140,.42,'sawtooth',.09,36)}};
 const sfx={};
 Object.keys(SYNTH).forEach(k=>sfx[k]=i=>{ if(!S.snd) return; document.dispatchEvent(new CustomEvent('gordo-sfx',{detail:{name:k,i}}));
   if(SOUND_FILES[k]){ try{ const a=new Audio(SOUND_FILES[k]); a.play().catch(()=>{}); }catch(e){} return; } SYNTH[k](i); });
@@ -1103,36 +1162,123 @@ async function freeSpins(show,rich,sup){
   if(a==='cob') sum=await cobrar(sum);
   return sum;
 }
-/* Cobrar crash gamble: optional; crash point has P(M>=m)=RTP/m so any cash-out point returns the build RTP on average */
+/* Cobrar: eating-contest crash round. Maths unchanged: crashPoint or __G.crash, half/all stake, cap 5,000x. */
 async function cobrar(win){
-  const b=bet(),o=$('#cobov'),M=$('#cobM'),St=$('#cobS'),D=$('#cobDon');o.className='ov on';M.className='';M.textContent='1.00x';St.textContent=fmt(win);D.src=IMG.M;D.style.setProperty('--h',0);
-  $('.cob').classList.toggle('hasclip',loopClip($('#cobVid'),'cobrar'));
-  setTimeout(()=>tip('cobrar','#cobM'),400);
-  const choice=await new Promise(res=>{$$('#cobPick button').forEach(bt=>bt.onclick=()=>{sfx.click();res(bt.dataset.a);});});
-  $$('#cobPick button').forEach(bt=>bt.onclick=null);
-  if(choice==='no'){o.className='ov';try{$('#cobVid').pause();}catch(e){}return win;}
+  const b=bet(),o=$('#cobov'),M=$('#cobM'),es=S.lang!=='en';
+  const say=(a,e)=>es?a:e;
+  o.className='ov on';
+  M.className='c1';M.textContent='1.00x';
+  $('#cobStamp').className='';$('#cobStamp').textContent=t('cobBust');
+  $('#cobCount').classList.remove('on');
+  $('#cobContest').textContent=say('CONCURSO DE COMER · Gordo contra la torre de donas','EATING CONTEST · Gordo vs the donut stack');
+  $('#cobAutoL').textContent=say('AUTO COBRAR','AUTO CASH OUT');
+  $('#cobAutoCustom').textContent=say('OTRO','CUSTOM');
+  $('#cobPay').textContent=fmt(win);
+  $('#cobS').textContent='';
+  if(!window.__cobHist){window.__cobHist=[];for(let i=0;i<8;i++)window.__cobHist.push(GE.crashPoint());}
+  const hist=$('#cobHist');
+  const paintHist=()=>{hist.innerHTML='';window.__cobHist.slice(-12).forEach(v=>{const el=document.createElement('b');el.textContent=v.toFixed(2)+'x';el.style.color=v<2?'#fff':v<5?'#ffe14a':v<10?'#ff4fb8':'#d2b4ff';hist.appendChild(el);});};
+  paintHist();
+  const stack=$('#cobStack');stack.classList.remove('topple');stack.innerHTML='';
+  for(let i=0;i<16;i++){const d=document.createElement('i');d.style.backgroundImage='url("'+IMG.M+'")';stack.appendChild(d);}
+  const rider=$('#cobDon');rider.src=IMG.M;
+  const cv=$('#cobGraph'),ctx=cv.getContext('2d');
+  const vid=$('#cobVid');
+  const armVideo=(name,loop)=>{const c=clipOf(name);if(!c){vid.removeAttribute('src');return;}iosSafe(vid);vid.loop=!!loop;if(c.poster)vid.poster=c.poster;if(vid.getAttribute('src')!==c.video)vid.src=c.video;try{vid.currentTime=0;}catch(e){}tryPlay(vid);};
+  let cobAuto=0;
+  $$('#cobauto button').forEach(bt=>{bt.classList.remove('on');bt.onclick=()=>{sfx.click();const v=bt.dataset.auto;if(v==='custom'){const n=parseFloat($('#cobCustom').value);cobAuto=(n>1)?n:0;}else{cobAuto=(cobAuto===+v)?0:+v;} $$('#cobauto button').forEach(x=>x.classList.toggle('on',x===bt&&cobAuto>1));};});
+  const choice=await new Promise(res=>{$$('#cobPick [data-a]').forEach(bt=>bt.onclick=()=>{sfx.click();res(bt.dataset.a);});});
+  $$('#cobPick [data-a]').forEach(bt=>bt.onclick=null);
+  if(choice==='no'){o.className='ov';try{vid.pause();}catch(e){}return win;}
   const stake=choice==='half'?Math.round(win*50)/100:win,rest=Math.round((win-stake)*100)/100;
   const crash=S.rigCrash||GE.crashPoint();S.rigCrash=null;
   const mMax=Math.max(1.01,(GE.CFG.cap*b-rest)/stake);
-  St.textContent=t('cobStake')+' '+fmt(stake);o.className='ov on run';sfx.spin();
-  const out=await new Promise(res=>{const t0=performance.now();let cashed=false,lastT=0;
-    $('#cobGo').onclick=()=>{cashed=true;};
-    (function f(now){const tt=Math.max(0,(now-t0)/1000-.35),m=Math.min(mMax,Math.floor(100*Math.exp(.2*tt))/100);
+  const autoT=cobAuto>1?cobAuto:0;
+  o.className='ov on count';
+  const steps=es?['3','2','1','¡A comer!']:['3','2','1',"Let's eat!"];
+  const cnt=$('#cobCount');cnt.classList.add('on');
+  for(const s of steps){cnt.textContent=s;cnt.classList.remove('pop');void cnt.offsetWidth;cnt.classList.add('pop');await sleep(S.turbo?280:620);}
+  cnt.classList.remove('on');
+  o.className='ov on run';
+  $('#cobS').textContent=(es?'EN JUEGO ':'AT STAKE ')+fmt(stake)+(autoT?(' · AUTO '+autoT+'x'):'');
+  armVideo('cobrar',true);
+  const pts=[];let nextBite=0,nextTick=0;
+  const t0=performance.now();
+  function layoutGraph(bust){
+    const w=cv.clientWidth||300,h=cv.clientHeight||300,dpr=Math.min(2,window.devicePixelRatio||1);
+    if(cv.width!==Math.floor(w*dpr)||cv.height!==Math.floor(h*dpr)){cv.width=Math.floor(w*dpr);cv.height=Math.floor(h*dpr);}
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+    if(!pts.length)return;
+    const tMax=Math.max(3,pts[pts.length-1].t*1.18),yMax=Math.max(2,pts[pts.length-1].m*1.35);
+    const L=38,R=10,T=54,B=78;
+    const X=t=>L+(t/tMax)*(w-L-R),Y=m=>h-B-((m-1)/Math.max(.01,yMax-1))*(h-B-T);
+    ctx.font='11px Arial';ctx.fillStyle='rgba(255,225,74,.75)';ctx.strokeStyle='rgba(255,255,255,.14)';ctx.lineWidth=1;
+    for(let i=0;i<=4;i++){const mv=1+(yMax-1)*i/4,y=Y(mv);ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(w-R,y);ctx.stroke();ctx.fillText(mv.toFixed(1)+'x',2,y+4);}
+    ctx.fillStyle='rgba(255,210,230,.7)';
+    for(let i=1;i<=3;i++){const tx=tMax*i/3,x=X(tx);ctx.beginPath();ctx.moveTo(x,h-B);ctx.lineTo(x,T);ctx.stroke();ctx.fillText(tx.toFixed(0)+'s',x-8,h-B+14);}
+    const g=ctx.createLinearGradient(0,T,0,h-B);
+    g.addColorStop(0,bust?'rgba(255,40,50,.55)':'rgba(255,79,184,.5)');g.addColorStop(1,'rgba(255,225,74,0)');
+    ctx.beginPath();ctx.moveTo(X(pts[0].t),Y(1));pts.forEach(p=>ctx.lineTo(X(p.t),Y(p.m)));ctx.lineTo(X(pts[pts.length-1].t),h-B);ctx.closePath();ctx.fillStyle=g;ctx.fill();
+    ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(X(p.t),Y(p.m)):ctx.moveTo(X(p.t),Y(p.m)));
+    ctx.strokeStyle=bust?'#ff3344':'#ffe14a';ctx.lineWidth=3;ctx.shadowColor=bust?'#ff2244':'#ff4fb8';ctx.shadowBlur=14;ctx.stroke();ctx.shadowBlur=0;
+    const last=pts[pts.length-1];rider.style.left=X(last.t)+'px';rider.style.top=Y(last.m)+'px';
+  }
+  function toneClass(m){M.classList.remove('c1','c2','c3','c4');M.classList.add(m<2?'c1':m<5?'c2':m<10?'c3':'c4');o.classList.toggle('nerv1',m>=2&&m<5);o.classList.toggle('nerv2',m>=5&&m<10);o.classList.toggle('nerv3',m>=10);try{vid.playbackRate=Math.min(1.9,.85+m*.05);}catch(e){}}
+  function bite(){
+    const el=stack.lastElementChild;
+    if(el&&!stack.classList.contains('topple')){el.classList.add('bite');setTimeout(()=>el.remove(),260);
+      const r=stack.getBoundingClientRect(),sr=document.getElementById('cobStage').getBoundingClientRect();
+      for(let i=0;i<4;i++){const c=document.createElement('b');c.className='cobcrumb';c.style.left=(r.left-sr.left+r.width/2)+'px';c.style.top=(r.top-sr.top)+'px';c.style.setProperty('--dx',((Math.random()-.5)*28)+'px');c.style.setProperty('--dy',(6+Math.random()*16)+'px');document.getElementById('cobStage').appendChild(c);setTimeout(()=>c.remove(),420);}
+    }
+    M.classList.remove('punch');void M.offsetWidth;M.classList.add('punch');
+    sfx.cobTick&&sfx.cobTick(Math.round(parseFloat(M.textContent)||1));
+  }
+  const out=await new Promise(res=>{let cashed=false;$('#cobGo').onclick=()=>{cashed=true;};
+    (function frame(now){
+      const tt=Math.max(0,(now-t0)/1000-.35),m=Math.min(mMax,Math.floor(100*Math.exp(.2*tt))/100)||1;
+      pts.push({t:Math.max(0,(now-t0)/1000),m:m});
+      if(pts.length>600)pts.shift();
+      M.textContent=m.toFixed(2)+'x';toneClass(m);
+      $('#cobPay').textContent=fmt(Math.round(stake*m*100)/100);
+      layoutGraph(false);
+      if(now>=nextBite){nextBite=now+Math.max(90,540/Math.sqrt(m));bite();}
+      if(now>=nextTick){nextTick=now+Math.max(70,380/Math.sqrt(m));sfx.cobTick&&sfx.cobTick(m);}
       if(m>=crash){res({bust:true,m:crash});return;}
-      M.textContent=m.toFixed(2)+'x';D.style.setProperty('--h',Math.min(110,Math.log(m)*80));
-      if(now-lastT>220){lastT=now;tone(300+m*40,.05,'triangle',.02);}
-      if(cashed||m>=mMax){res({bust:false,m});return;}
-      requestAnimationFrame(f);})(t0);});
+      if(cashed||m>=mMax||(autoT>1&&m>=autoT)){res({bust:false,m:m});return;}
+      requestAnimationFrame(frame);
+    })(t0);
+  });
   $('#cobGo').onclick=null;
+  try{vid.pause();}catch(e){}
   let final;
-  if(out.bust){o.classList.add('bust');final=rest;const q=center(D);burst(q.x,q.y,26,{v:5,c:['#d98a3d','#ffd596','#c47a35','#ff6b6b'],s:3});M.textContent=out.m.toFixed(2)+'x';M.className='bust';sfx.pop();setPose('chomp','bounce');$('#cobR').innerHTML=t('cobBust')+'<br><small>'+t('cobKeep')+' '+fmt(rest)+'</small>';}
-  else{final=Math.min(GE.CFG.cap*b,rest+Math.round(stake*out.m*100)/100);M.className='won';sfx.big();const q=center(M);burst(q.x,q.y,40,{v:8,ring:'#ffe14a'});setPose('hype','bounce');$('#cobR').innerHTML=t('cobWin')+'<br>'+fmt(final);}
-  o.className='ov on end'+(out.bust?' bust':'');
-  if(!out.bust) await playClip('cobrarWin',t('cobWin'),4000);
+  if(out.bust){
+    o.classList.add('bust','shake');stack.classList.add('topple');[...stack.children].forEach((el,i)=>{el.style.animationDelay=(i*0.035)+'s';});
+    M.textContent=out.m.toFixed(2)+'x';M.className='bust';
+    $('#cobStamp').classList.add('on');
+    layoutGraph(true);
+    final=rest;
+    sfx.cobCrash&&sfx.cobCrash();sfx.pop();
+    $('#cobR').innerHTML=t('cobBust')+'<br><small>'+t('cobKeep')+' '+fmt(rest)+'</small>';
+    window.__cobHist.push(out.m);
+  }else{
+    final=Math.min(GE.CFG.cap*b,rest+Math.round(stake*out.m*100)/100);
+    M.textContent=out.m.toFixed(2)+'x';M.className='won '+(out.m<2?'c1':out.m<5?'c2':out.m<10?'c3':'c4');
+    $('#cobPay').textContent=fmt(final);
+    sfx.cobCash&&sfx.cobCash();sfx.big();
+    $('#cobR').innerHTML=t('cobWin')+'<br>'+fmt(final);
+    armVideo('cobrarWin',false);
+    window.__cobHist.push(out.m);
+  }
+  if(window.__cobHist.length>16)window.__cobHist=window.__cobHist.slice(-16);
+  paintHist();
+  o.className='ov on end'+(out.bust?' bust shake':'');
   await new Promise(res=>{const tm=S.auto?setTimeout(res,2500):0;$('#cobOk').onclick=()=>{clearTimeout(tm);sfx.click();res();};});
-  $('#cobOk').onclick=null;o.className='ov';try{$('#cobVid').pause();}catch(e){}setPose('idle','bounce');
+  $('#cobOk').onclick=null;o.className='ov';try{vid.pause();}catch(e){}
+  o.classList.remove('nerv1','nerv2','nerv3','shake','bust');
+  setPose('idle','bounce');
   return final;
 }
+
 async function maxWin(total){if(!(await playClip('maxwin',t('maxw'),8000))) await bigWin(total,true);}
 const RIG={win:r=>r.steps.length>=2&&!r.mults.length&&!r.trigger&&!r.feature,mult:r=>r.baseWin>0&&r.mults.length>=2&&!r.trigger&&!r.feature,fs:r=>r.trigger,big:r=>r.total>=60&&!r.trigger,
   throw:r=>r.feature&&r.baseWin>0&&!r.trigger,clear:r=>r.feature&&r.feature.type==='clear'&&r.baseWin>0&&!r.trigger,
