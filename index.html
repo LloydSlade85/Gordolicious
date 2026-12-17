@@ -424,7 +424,7 @@ body.fs #hunger{display:none}
 @keyframes lockin{0%{transform:scale(1.5)}60%{transform:scale(.9)}100%{transform:scale(1)}}
 #board.mvpulse .cell.stuck .in{animation:winp .3s ease-in-out infinite alternate}
 .cell.clr .in{filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px #ff4fb8)!important}
-#tip{position:fixed;z-index:80;left:0;top:0;max-width:min(86vw,340px);padding:3px 10px 3px;border-radius:12px;background:linear-gradient(#ff7ac8,#b3197c);color:#fff;font:700 12px/1.2 Arial,sans-serif;box-shadow:0 0 12px rgba(255,79,184,.55);border:1px solid #ffd0ee;opacity:0;transform:translateY(6px) scale(.92);transition:opacity .22s,transform .25s cubic-bezier(.3,1.5,.5,1);pointer-events:none;text-align:left}
+#tip{position:fixed;z-index:80;left:0;top:0;max-width:min(86vw,340px);padding:6px 8px;border-radius:12px;background:linear-gradient(#ff7ac8,#b3197c);color:#fff;font:700 11px/1.25 Arial,sans-serif;box-shadow:0 0 12px rgba(255,79,184,.55);border:1px solid #ffd0ee;opacity:0;transform:translateY(6px) scale(.92);transition:opacity .22s,transform .25s cubic-bezier(.3,1.5,.5,1);pointer-events:none;text-align:left;overflow-wrap:anywhere;word-break:break-word;hyphens:auto}
 #tip.on{opacity:1;transform:none;pointer-events:auto}
 #tip.float::after{display:none}
 #tip b{display:block;font:400 14px/1.1 Lilita,Impact,sans-serif;color:var(--yellow);text-shadow:0 2px 0 #7a0f55;margin-bottom:1px;letter-spacing:.02em}
@@ -1281,7 +1281,7 @@ function nextTip(){const it=tipQ.shift();if(!it){tipOn=false;return;}tipOn=true;
       for(let yy=8;yy<innerHeight-hh-8;yy+=14){for(let xx=8;xx<innerWidth-w-8;xx+=14){if(!hit(xx,yy))return [xx,yy];}}
       return null;};
     let found=search();
-    if(!found){tp.style.width=Math.min(84,innerWidth-16)+'px';w=tp.offsetWidth;hh=tp.offsetHeight;found=search();}
+    if(!found){const gR=gordo?gordo.getBoundingClientRect():null;const room=gR?Math.floor(Math.min(gR.left,innerWidth-gR.right)-18):120;tp.style.width=Math.max(92,Math.min(150,room))+'px';w=tp.offsetWidth;hh=tp.offsetHeight;found=search();}
     if(found){x=found[0];y=found[1];tp.classList.add('float');}
   }
   tp.style.left=x+'px';tp.style.top=y+'px';tp.style.setProperty('--ax',Math.max(14,Math.min(w-14,cx0-x))+'px');
