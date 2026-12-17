@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23ff4fb8'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#1a0636">
 <title>Gordolicious · El Show del Gordo — Kaamos Studios demo</title>
@@ -318,7 +319,7 @@ footer{flex:none;z-index:2;margin:0 6px;padding:8px 10px calc(8px + env(safe-are
 .cta.alt{background:linear-gradient(#9a52ff,#5a20b8);color:#fff;box-shadow:0 4px 0 #2c0a66;margin-right:8px}
 .card .gimg{width:150px;margin:-96px auto 0;display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5));animation:gbob 2.4s ease-in-out infinite}
 #buyov .card{margin-top:80px}
-#info .card{max-height:88%;overflow:auto;text-align:left}
+#info .card{max-height:min(88dvh,640px);overflow:hidden;text-align:left;display:flex;flex-direction:column}#info #infob{overflow:auto;min-height:0}#info .card>div:last-child{flex:none;padding-top:8px}
 #info h3{font-weight:400;color:#ff9fd6;margin:14px 0 4px;font-size:16px}
 #info h4.grp{font-weight:400;color:#ffe14a;margin:8px 0 4px;font-size:13px;letter-spacing:.12em}
 .pt{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
@@ -353,6 +354,19 @@ footer{flex:none;z-index:2;margin:0 6px;padding:8px 10px calc(8px + env(safe-are
 @keyframes punch{0%{transform:scale(2.2);opacity:0}100%{transform:scale(1)}}
 #bwv{position:relative;font-size:clamp(40px,11vw,78px);text-shadow:0 5px 0 #3d1670,0 0 18px rgba(255,255,255,.5)}
 #bws{position:relative;font-size:clamp(22px,6vw,40px);color:#fff;margin-top:6px;text-shadow:0 3px 0 #b3197c,0 0 14px #ff4fb8;animation:pulse .5s ease-in-out infinite alternate}
+@media (max-height:520px){
+  .top{height:40px;max-height:40px;padding:0 8px}
+  .logo{width:34%;max-height:36px}
+  .logo img{max-height:36px;width:auto;margin:0 auto;object-fit:contain}
+  footer{padding:4px 8px 4px}
+  .meters{margin-bottom:4px}
+  .meter{padding:2px 8px}
+  .meter span{font-size:14px}
+  .note{display:none}
+  #spin{width:78px;height:78px}
+  #buy,#ante{height:32px}
+  .side{width:118px;gap:4px}
+}
 @media (max-height:700px){
   .card .gimg{width:88px;margin:0 auto 4px}
   #buyov .card{margin-top:0}
@@ -381,7 +395,7 @@ footer{flex:none;z-index:2;margin:0 6px;padding:8px 10px calc(8px + env(safe-are
   footer{width:min(100%,calc(var(--bw)*1.45));margin:0 auto}
   .side{width:170px}
 }
-@media (max-height:620px) and (max-width:899px){:root{--bw:min(96vw,600px,calc((100dvh - 330px)*1.2))}}
+@media (max-height:620px) and (max-width:899px){:root{--bw:min(92vw,640px)}}
 
 /* ===== mechanics (17 Dec spec) ===== */
 #hunger{position:absolute;z-index:7;left:calc(var(--bw)*.015);bottom:calc(100% - var(--lap,16px) + var(--bw)*.025);width:calc(var(--bw)*.14);display:flex;flex-direction:column;align-items:center;gap:1px;pointer-events:none}
@@ -981,7 +995,7 @@ async function playInner(res,mode,gmBefore,baseShown){
   }
   if(mode==='vitrina') await vitrinaEnd(res,baseShown);
   else if(res.baseWin>0&&res.mults.length) await eatSequence(res,mode,gmBefore,baseShown);
-  if(res.trigger||res.retrig){res.scatters.forEach(p=>{const nd=nodes[p.c][p.r];nd.classList.add('sc');const q=center(nd);burst(q.x,q.y,18,{v:6,ring:'#ff4fb8'});});sfx.sc();await sleep(1300);}
+  if(res.trigger||res.retrig){res.scatters.forEach(p=>{const nd=nodes[p.c]&&nodes[p.c][p.r];if(!nd)return;nd.classList.add('sc');const q=center(nd);burst(q.x,q.y,18,{v:6,ring:'#ff4fb8'});});sfx.sc();await sleep(1300);}
 }
 /* Vitrina: new donuts lock in place; past the cap they fly into the smallest stuck donut; wins are multiplied by the stuck sum */
 async function vitrinaEnd(res,baseShown){
@@ -1125,11 +1139,13 @@ const RIG={win:r=>r.steps.length>=2&&!r.mults.length&&!r.trigger&&!r.feature,mul
   eat:r=>r.baseWin>0&&r.mults.length>=1&&!r.trigger&&!r.feature,sc5:r=>r.scatters.length===5};
 const RIGO={throw:{force:{feature:'throw',n:2}},clear:{force:{feature:'clear'}}};
 async function doSpin(buy){
-  if(S.busy) return;const b=bet(),anteOn=S.ante&&!buy;
+  if(S.busy||document.querySelector('.ov.on')) return;const b=bet(),anteOn=S.ante&&!buy;
   const cost=buy?b*(buy==='sup'?GE.CFG.buy.sup:GE.CFG.buy.std):Math.round(b*(anteOn?GE.CFG.anteCost:1)*100)/100;
   if(S.bal<cost){toast(t('nofunds'),1200);S.auto=false;ui();return;}
   S.busy=true;S.bal-=cost;S.win=0;ui();shownWin=0;$('#win').textContent=fmt(0);$('#spin').classList.toggle('go');
   S.spins++;LS.set('spins',S.spins);
+  let settled=false;
+  try{
   const hungry=!buy&&hGet()>=HCAP();
   let res,k=0;
   if(hungry) res=GE.hungerSpin({ante:anteOn});
@@ -1140,12 +1156,16 @@ async function doSpin(buy){
   if(hungry){LS.set('h_'+b,0);hUI();}else if(res.eaten) await hungerAdd(res.eaten);
   if(res.scatterPay>0) tip('scatter','#win');
   if(res.trigger){await playClip('scatter',t('fsTitle'),4200);const show=await pickShow(buy==='sup');$('#fsw').textContent=fmt(0);total=Math.min(GE.CFG.cap*b,total+await freeSpins(show,!!buy,buy==='sup'));}
-  S.bal+=total;S.win=total;shownWin=total;ui();
+  S.bal+=total;S.win=total;shownWin=total;ui();settled=true;
   if(total>=GE.CFG.cap*b) await maxWin(total);
   else if(total>=20*b&&!res.trigger) await bigWin(total);
+  }catch(e){ if(!settled) S.bal+=cost; }
+  finally{
   S.busy=false;ui();if(!GZ.timer||GZ.pose!=='hype')setPose('idle');
-  if(S.spins>=5&&$('#ante').hidden){$('#ante').hidden=false;$('#ante').classList.add('intro');setTimeout(()=>tip('ante','#ante'),300);}
+  if(S.spins>=5&&$('#ante').hidden){$('#ante').hidden=false;$('#ante').classList.add('intro');setTimeout(()=>tip('ante','#ante'),300);if(window.__fitLayout)window.__fitLayout();}
+  if(!window.__noFit&&window.__fitPending&&window.__fitLayout){window.__fitPending=false;window.__fitLayout();}
   if(S.auto) setTimeout(()=>{if(S.auto)doSpin()},sp(450));
+  }
 }
 function ui(){
   $('#bal').textContent=fmt(S.bal);$('#win').textContent=fmt(S.win);$('#bet').textContent=fmt(bet());
@@ -1167,17 +1187,17 @@ function info(){
   for(const r of t('rules')) h+='<p>'+fill(r,{rtp:S.rtp})+'</p>';
   $('#infob').innerHTML=h;ask('info');
 }
-$('#spin').onclick=()=>{if(S.auto&&S.busy){S.auto=false;ui();return;}doSpin();};
+$('#spin').onclick=()=>{if(document.querySelector('.ov.on'))return;if(S.auto&&S.busy){S.auto=false;ui();return;}doSpin();};
 $('#bm').onclick=()=>{sfx.click();S.bi=Math.max(0,S.bi-1);LS.set('bi',S.bi);ui();};
 $('#bp').onclick=()=>{sfx.click();S.bi=Math.min(BETS.length-1,S.bi+1);LS.set('bi',S.bi);ui();};
 $('#ante').onclick=()=>{if(S.busy)return;sfx.click();S.ante=!S.ante;$('#ante').classList.remove('intro');ui();tip('ante','#ante');};
 $('#cfg').onclick=async()=>{sfx.click();if(S.busy){toast(t('busyCfg'),1200);return;}$$('#setov .rtps .btn').forEach(x=>x.classList.toggle('on',+x.dataset.a===S.rtp));$('#rtpNote').textContent=t('rtpNote');setTimeout(()=>tip('rtp','#setov .rtps'),300);const a=await ask('setov');if(['96','95','94'].includes(a)){S.rtp=+a;GE.setRtp(S.rtp);LS.set('rtp',S.rtp);toast('RTP '+a+'%',1200);}else if(a==='tips'){TIPS={};LS.set('tips',TIPS);toast('OK',800);}};
-$('#auto').onclick=()=>{sfx.click();S.auto=!S.auto;ui();if(S.auto&&!S.busy)doSpin();};
+$('#auto').onclick=()=>{if(document.querySelector('.ov.on'))return;sfx.click();S.auto=!S.auto;ui();if(S.auto&&!S.busy)doSpin();};
 $('#turbo').onclick=()=>{sfx.click();S.turbo=!S.turbo;ui();};
 $('#snd').onclick=()=>{S.snd=!S.snd;sfx.click();ui();};
 $('#lang').onclick=()=>{sfx.click();S.lang=S.lang==='es'?'en':'es';document.documentElement.lang=S.lang;ui();};
 $('#ib').onclick=()=>{sfx.click();if(!$('#info').classList.contains('on'))info();};
-$('#buy').onclick=async()=>{if(S.busy||S.ante)return;sfx.click();$('#buyc').textContent=fmt(bet()*GE.CFG.buy.std);$('#buyc2').textContent=fmt(bet()*GE.CFG.buy.sup);$('#buySupD').textContent=fill(t('buySupD'),{g:GE.CFG.buy.superGm});setTimeout(()=>tip('buy','#buyov .buyopts'),350);const a=await ask('buyov');if(a==='std'||a==='sup'){S.auto=false;doSpin(a);}};
+$('#buy').onclick=async()=>{if(S.busy||S.ante||document.querySelector('.ov.on'))return;sfx.click();$('#buyc').textContent=fmt(bet()*GE.CFG.buy.std);$('#buyc2').textContent=fmt(bet()*GE.CFG.buy.sup);$('#buySupD').textContent=fill(t('buySupD'),{g:GE.CFG.buy.superGm});setTimeout(()=>tip('buy','#buyov .buyopts'),350);const a=await ask('buyov');if(a==='std'||a==='sup'){S.auto=false;doSpin(a);}};
 document.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();if(!document.querySelector('.ov.on'))$('#spin').click();}});
 
 /* ===================== BACKGROUND MOTION ===================== */
@@ -1208,7 +1228,7 @@ function applyAssets(){
       f.style.left=L+'px';f.style.top=T+'px';f.style.width=iw+'px';f.style.height=ih+'px';
       gl.style.left=L+'px';gl.style.top=T+'px';gl.style.width=iw+'px';gl.style.height=ih+'px';
       const gd=$('#gordo'),lean=!!(ASSETS.lean&&ASSETS.lean.idle),sg=$('#sign');
-      const gw=lean?bw*.62:bw*.46,gap=6;
+      const gw=lean?bw*(innerHeight<520?.36:.62):bw*.46,gap=6;
       gd.style.width=gw+'px';gd.style.height=gw+'px';gd.style.aspectRatio='1/1';
       const gTop=T-gap-gw;
       gd.style.top=gTop+'px';gd.style.bottom='auto';gd.style.left='50%';gd.style.transform='translateX(-50%)';
@@ -1237,6 +1257,9 @@ Promise.all([preload(),fontP]).then(async()=>{
   /* rainImgs no longer filled: no image sprites fall on wins or end screens */
   let r;do{r=GE.spin({mode:'base'})}while(r.steps.length||r.trigger||r.mults.length||r.feature);
   nodes=[];const L=[];for(let c=0;c<6;c++){nodes[c]=[];for(let k=0;k<5;k++){const n=mk(r.grid0[c][k],c,k-6);nodes[c][k]=n;L.push([n,c,k]);}}
+  if(window.__fitLayout) window.__fitLayout();
+  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+  if(window.__fitLayout) window.__fitLayout();
   ui();const ld=$('#load');ld.style.opacity=0;setTimeout(()=>ld.remove(),450);
   if(clipOf('opening')&&!/nointro/.test(location.hash)) await playClip('opening','',5000);
   setTimeout(()=>{dropIn(L,(c,k)=>c*70+(4-k)*24);setTimeout(()=>$$('#board .cell').forEach(n=>n.style.transitionDelay='0ms'),1200);},250);
@@ -1302,51 +1325,47 @@ Promise.all([preload(),fontP]).then(async()=>{
   }
   function fits(){ return overflowAmount() <= 0.5; }
   function run(){
-    if (window.__noFit) return;
+    if (window.__noFit) { window.__fitPending = true; return; }
+    window.__fitPending = false;
     if (running) { again = true; return; }
-    var frame = q('#frame');
-    var board = q('#board');
+    var frame = q('#frame'), board = q('#board');
     if (!frame || !board || !q('.top') || !q('footer')) return;
     if (board.offsetWidth < 8 || frame.getBoundingClientRect().width < 8) return;
     running = true; again = false;
     fitFsText();
+    var prev = host.style.getPropertyValue('--bw');
+    host.style.removeProperty('--bw');
     if (window.__fitFrame) window.__fitFrame();
-    var cur = frame.getBoundingClientRect().width;
-    if (cur < 8) { running = false; return; }
-    if (!fits()) {
-      var lo = 70, hi = cur, best = 70;
-      if (overflowAmountAt(lo) > 0.5) setBw(lo);
-      else {
-        for (var i = 0; i < 12 && hi - lo > 1; i++) {
-          var mid = (lo + hi) / 2;
-          if (overflowAmountAt(mid) <= 0.5) { best = mid; lo = mid; }
-          else hi = mid;
-        }
-        setBw(best);
-      }
-    } else if (!document.body.classList.contains('fs')) {
-      var saved = host.style.getPropertyValue('--bw');
-      if (saved) {
-        host.style.removeProperty('--bw');
-        if (window.__fitFrame) window.__fitFrame();
-        var natural = frame.getBoundingClientRect().width;
-        if (!(natural > cur + 2 && fits())) {
-          var lo2 = cur, hi2 = Math.max(natural, cur), best2 = cur;
-          for (var j = 0; j < 12 && hi2 - lo2 > 1; j++) {
-            var mid2 = (lo2 + hi2) / 2;
-            if (overflowAmountAt(mid2) <= 0.5) { best2 = mid2; lo2 = mid2; }
-            else hi2 = mid2;
-          }
-          setBw(best2);
-        }
-      }
+    var hi = frame.getBoundingClientRect().width;
+    if (hi < 8) {
+      if (prev) host.style.setProperty('--bw', prev, 'important');
+      if (window.__fitFrame) window.__fitFrame();
+      running = false; return;
     }
+    var lo = 70, best = 70;
+    if (overflowAmountAt(lo) <= 0.5) {
+      for (var i = 0; i < 14 && hi - lo > 1; i++) {
+        var mid = (lo + hi) / 2;
+        if (overflowAmountAt(mid) <= 0.5) { best = mid; lo = mid; }
+        else hi = mid;
+      }
+      setBw(best);
+      var guard = 0;
+      while (!fits() && guard++ < 8) setBw(Math.max(70, best - guard * 4));
+    } else if (prev) {
+      host.style.setProperty('--bw', prev, 'important');
+      if (window.__fitFrame) window.__fitFrame();
+    }
+    if (window.renderGm) window.renderGm();
     fitFsText();
     running = false;
     if (again) { again = false; run(); }
   }
   function overflowAmountAt(bw){ setBw(bw); return overflowAmount(); }
-  function schedule(){ clearTimeout(timer); timer = setTimeout(run, 80); }
+  function schedule(){
+    var tip=document.querySelector('#tip'); if(tip) tip.classList.remove('on');
+    clearTimeout(timer); timer = setTimeout(run, 80);
+  }
   function start(){
     var frame = q('#frame');
     if (!frame || !q('footer') || !frame.getBoundingClientRect().width) { if (tries++ < 80) setTimeout(start, 50); return; }
@@ -1354,6 +1373,10 @@ Promise.all([preload(),fontP]).then(async()=>{
     run();
     window.addEventListener('resize', schedule);
     window.addEventListener('orientationchange', schedule);
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(schedule);
+      [q('.top'), q('footer')].forEach(function(el){ if (el) ro.observe(el); });
+    }
     if (window.MutationObserver) {
       new MutationObserver(function(){
         var fs = document.body.classList.contains('fs');
