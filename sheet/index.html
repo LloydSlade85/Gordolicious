@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gordolicious — Game Sheet · Kaamos Studios × Team México</title>
+<meta name="description" content="Game sheet for the Gordolicious slot by Kaamos Studios for Team México.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#252636; --navy-d:#1b1c29; --panel:#20222f; --panel2:#2c2e3f; --line:#3a3c50; --line2:#4f5169;
+  --green:#00ae42; --red:#ea0029; --lime:#9cc41b;
+  --txt:#fcfcfc; --muted:#b9bac8; --muted2:#8f90a3;
+  --gp:#1d0a38; --gp2:#2a1150; --gline:#5a2aa8; --pink:#ff4fb8; --yellow:#ffe14a; --lav:#c9b6ee;
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+body{margin:0; background:var(--navy); color:var(--txt); font-family:"Lato","Helvetica Neue",Arial,sans-serif; font-size:16px; line-height:1.55; overflow-x:hidden}
+img{max-width:100%; height:auto}
+a{color:var(--lime)}
+p{margin:0 0 12px}
+b,strong{font-weight:700; color:#fff}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px}
+
+/* ---------- brand header ---------- */
+.brandbar{background:var(--navy-d); border-bottom:1px solid var(--line)}
+.brandbar .wrap{display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:64px; padding-top:10px; padding-bottom:10px}
+.lockup{display:flex; align-items:center; gap:14px; min-width:0}
+.kw{font-weight:900; font-size:20px; letter-spacing:.2px; color:#fff; white-space:nowrap}
+.kw span{font-weight:300}
+.x{color:var(--lime); font-weight:900; font-size:20px; line-height:1}
+.tm{height:26px; width:auto; display:block; flex:0 0 auto}
+.tagline{color:var(--lime); font-style:italic; font-weight:700; font-size:15px; white-space:nowrap}
+.pdf{flex:0 0 auto; color:#14200a; background:var(--lime); font-weight:900; font-size:13px; text-decoration:none; padding:7px 12px; border-radius:999px; white-space:nowrap}
+.flag{height:4px; background:linear-gradient(90deg,var(--green) 0 33.33%, #fff 33.33% 66.66%, var(--red) 66.66% 100%)}
+
+/* ---------- sticky nav ---------- */
+.nav{position:sticky; top:0; z-index:50; background:rgba(27,28,41,.96); backdrop-filter:blur(6px); border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex; justify-content:safe center; gap:2px; overflow-x:auto; scrollbar-width:none; padding-top:8px; padding-bottom:8px}
+.nav .wrap::-webkit-scrollbar{display:none}
+.nav a{flex:0 0 auto; color:var(--muted); text-decoration:none; font-weight:700; font-size:14px; padding:6px 10px; border-radius:999px; border:1px solid transparent; white-space:nowrap}
+.nav a:hover{color:#fff; border-color:var(--line2)}
+.nav a.on{color:var(--navy-d); background:var(--lime)}
+
+/* ---------- hero ---------- */
+.hero{position:relative; background:
+  radial-gradient(900px 420px at 80% 10%, rgba(154,82,255,.38), transparent 65%),
+  radial-gradient(700px 380px at 5% 90%, rgba(255,79,184,.20), transparent 65%),
+  linear-gradient(180deg,#1a0b33 0%, #160a2c 100%);
+  border-bottom:1px solid var(--gline); overflow:hidden}
+.hero .wrap{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr); gap:40px; align-items:center; padding-top:48px; padding-bottom:48px}
+.eyebrow{display:inline-block; font-size:13px; font-weight:900; letter-spacing:1.6px; text-transform:uppercase; color:var(--yellow); border:1px solid rgba(255,225,74,.55); border-radius:999px; padding:4px 12px; margin-bottom:18px}
+.hero-logo{display:block; width:100%; max-width:620px; margin:0 0 20px}
+.hero p{color:#ece4ff; font-size:17px}
+.hero p.lead{font-size:19px}
+.cta{display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:22px 0 8px}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; background:var(--lime); color:#14200a; font-weight:900; font-size:17px; text-decoration:none; padding:13px 26px; border-radius:999px; border:2px solid var(--lime); box-shadow:0 6px 24px rgba(156,196,27,.28)}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent; color:#fff; border-color:rgba(255,255,255,.45); box-shadow:none}
+.demo-note{font-size:14px; color:var(--lav)}
+.phone{position:relative; margin:0 auto; width:100%; max-width:300px; padding:12px; border-radius:38px; background:linear-gradient(160deg,#3b3d52,#15161f); border:1px solid #555878; box-shadow:0 24px 60px rgba(0,0,0,.55), 0 0 0 6px rgba(255,79,184,.10)}
+.phone img{display:block; width:100%; border-radius:27px}
+.hero .cap{text-align:center; color:var(--lav); font-size:13px; margin-top:12px}
+
+/* ---------- sections ---------- */
+main{padding-bottom:20px}
+section{padding:52px 0; border-bottom:1px solid var(--line); scroll-margin-top:60px}
+section.alt{background:var(--navy-d)}
+.sec-h{display:flex; align-items:baseline; gap:14px; margin:0 0 22px; flex-wrap:wrap}
+.sec-h .num{font-weight:900; font-size:14px; color:var(--navy-d); background:var(--lime); border-radius:6px; padding:2px 8px; line-height:1.5}
+h2{margin:0; font-size:30px; font-weight:900; line-height:1.2; color:#fff}
+h3{margin:0 0 10px; font-size:19px; font-weight:900; color:#fff}
+.intro{color:var(--muted); max-width:820px; font-size:17px}
+
+/* stat cards */
+.stats{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:26px}
+.stat{background:var(--panel); border:1px solid var(--line); border-top:3px solid var(--green); border-radius:12px; padding:14px 16px; min-width:0}
+.stat .k{font-size:12px; font-weight:900; letter-spacing:1.2px; text-transform:uppercase; color:var(--lime); margin-bottom:4px}
+.stat .v{font-size:24px; font-weight:900; line-height:1.15; color:#fff; overflow-wrap:break-word}
+.stat .s{font-size:13px; color:var(--muted); margin-top:4px}
+.kv{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 28px; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:6px 20px}
+.kv div{display:grid; grid-template-columns:150px minmax(0,1fr); gap:14px; padding:11px 0; border-bottom:1px solid var(--line); min-width:0}
+.kv .k{color:var(--lime); font-weight:700}
+.kv .v{color:#fff; overflow-wrap:break-word}
+
+/* generic cards & layout */
+.two{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:32px; align-items:start}
+.two.wide-left{grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr)}
+.two.txt-shots{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.card{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px; min-width:0}
+.card p:last-child{margin-bottom:0}
+.game-card{background:linear-gradient(160deg,var(--gp2),var(--gp)); border:1px solid var(--gline)}
+
+/* figures */
+figure{margin:0; min-width:0}
+.shots{display:grid; gap:20px; align-items:start}
+.shots.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.shots.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.frame{background:linear-gradient(160deg,#2c0f55,#170830); border:1px solid var(--gline); border-radius:18px; padding:10px; box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.frame img{display:block; width:100%; border-radius:10px}
+.frame.portrait{max-width:300px; margin:0 auto}
+.frame.portrait.sm{max-width:250px}
+figcaption{margin-top:10px; text-align:center; font-size:13.5px; color:var(--lav); line-height:1.4}
+.land figcaption{color:var(--muted)}
+
+/* steps */
+.steps{list-style:none; margin:0 0 18px; padding:0; display:grid; gap:10px; counter-reset:s}
+.steps li{display:grid; grid-template-columns:40px minmax(0,1fr); gap:14px; align-items:start; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px 16px}
+.steps .n{width:40px; height:40px; border-radius:50%; background:var(--green); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:18px}
+.steps .t{font-weight:900; color:#fff}
+
+/* feature cards */
+.feats{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
+.feat{background:linear-gradient(160deg,var(--gp2),var(--gp)); border:1px solid var(--gline); border-radius:14px; padding:18px 20px; min-width:0}
+.feat .t{display:block; font-weight:900; font-size:18px; color:var(--yellow); margin-bottom:4px}
+.grid3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px}
+
+/* paytable symbol grid */
+.symgrid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin:22px 0 14px}
+.sym{background:linear-gradient(165deg,#2a1150,#190a33); border:1px solid var(--gline); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; min-width:0}
+.sym img{display:block; width:100%; aspect-ratio:1/1; object-fit:cover}
+.sym .body{padding:10px 12px 12px; display:flex; flex-direction:column; gap:8px; flex:1}
+.sym .grp{align-self:flex-start; font-size:11px; font-weight:900; letter-spacing:1px; text-transform:uppercase; padding:2px 8px; border-radius:999px; border:1px solid}
+.g-high{color:var(--yellow); border-color:rgba(255,225,74,.6)}
+.g-mid{color:#ff8fd6; border-color:rgba(255,79,184,.6)}
+.g-low{color:var(--lav); border-color:rgba(201,182,238,.5)}
+.g-special{color:#fff; border-color:#fff; background:rgba(255,255,255,.08)}
+.sym .nm{font-weight:900; color:#fff; font-size:15px; line-height:1.3; overflow-wrap:break-word}
+.sym .nm .id{color:var(--yellow); margin-right:4px}
+.pays{margin-top:auto; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px}
+.pays div{background:rgba(0,0,0,.28); border-radius:7px; padding:4px 2px; text-align:center; min-width:0}
+.pays .t{display:block; font-size:11px; color:var(--lav); line-height:1.2}
+.pays .p{display:block; font-weight:900; color:#fff; font-size:14px; line-height:1.3; white-space:nowrap}
+.pays.one{grid-template-columns:1fr}
+.note{font-size:14px; color:var(--muted)}
+
+/* tables */
+.tbl{width:100%; border-collapse:separate; border-spacing:0; background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:15px; margin:0 0 18px}
+.tbl th{background:var(--panel2); color:var(--lime); text-align:left; font-weight:900; padding:10px 14px; border-bottom:1px solid var(--line2)}
+.tbl td{padding:10px 14px; border-bottom:1px solid var(--line); vertical-align:top; overflow-wrap:break-word}
+.tbl tr:last-child td{border-bottom:none}
+.tbl td.n,.tbl th.n{text-align:right; white-space:nowrap}
+.tbl td.k{color:#fff; font-weight:700; width:38%}
+.callout{border:1px solid var(--yellow); border-left:5px solid var(--yellow); background:rgba(255,225,74,.08); border-radius:10px; padding:12px 16px; margin:0 0 18px}
+.callout b{color:var(--yellow)}
+
+/* open items */
+.items{list-style:none; margin:0 0 20px; padding:0; display:grid; gap:10px}
+.items li{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--red); border-radius:10px; padding:12px 16px}
+.items .t{font-weight:900; color:#fff}
+.pill{font-weight:900; font-size:13px; color:var(--yellow); border:1px solid rgba(255,225,74,.6); border-radius:999px; padding:2px 10px; white-space:nowrap}
+
+/* play section */
+.play{background:
+  radial-gradient(800px 400px at 50% 0%, rgba(154,82,255,.35), transparent 70%),
+  linear-gradient(180deg,#1a0b33,#160a2c); border-bottom:1px solid var(--gline)}
+.play .intro{color:var(--lav)}
+.console{margin:26px auto 0; max-width:460px; background:linear-gradient(160deg,#3b3d52,#15161f); border:1px solid #555878; border-radius:40px; padding:14px; box-shadow:0 24px 60px rgba(0,0,0,.55), 0 0 0 6px rgba(156,196,27,.12)}
+.console .screen{position:relative; width:100%; aspect-ratio:390/844; border-radius:28px; overflow:hidden; background:#0d0418}
+.console iframe{position:absolute; inset:0; width:100%; height:100%; border:0; display:block}
+.poster{display:none; position:absolute; inset:0}
+.poster img{width:100%; height:100%; object-fit:cover; display:block}
+.poster .tap{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); white-space:nowrap; font-size:16px; padding:12px 20px; box-shadow:0 6px 30px rgba(0,0,0,.6)}
+.poster::after{content:""; position:absolute; inset:0; background:rgba(10,3,22,.35)}
+.poster .tap{z-index:1}
+.play .under{text-align:center; margin-top:16px; color:var(--lav); font-size:14px}
+.print-play{display:none}
+.printfoot{display:none}
+
+/* footer */
+footer{background:var(--navy-d); border-top:1px solid var(--line)}
+footer .wrap{display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between; padding-top:26px; padding-bottom:26px}
+.foot-main{font-weight:900; font-size:17px}
+.foot-sub{color:var(--muted); font-size:14px}
+footer .lockup{gap:10px}
+footer .kw{font-size:16px}
+footer .tm{height:20px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1000px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .symgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hero .wrap{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); gap:28px}
+}
+@media (max-width:760px){
+  .wrap{padding:0 16px}
+  .brandbar .wrap{min-height:54px; gap:10px}
+  .kw{font-size:16px} .x{font-size:16px} .tm{height:20px}
+  .lockup{gap:9px}
+  .tagline{display:none}
+  .hero .wrap{grid-template-columns:1fr; padding-top:32px; padding-bottom:36px}
+  .hero p{font-size:16px} .hero p.lead{font-size:17px}
+  .hero-logo{max-width:440px}
+  .phone{max-width:260px; margin-top:8px}
+  section{padding:38px 0}
+  h2{font-size:25px}
+  .two,.two.wide-left,.two.txt-shots,.grid3,.feats,.kv{grid-template-columns:1fr}
+  .kv{padding:4px 16px}
+  .kv div{grid-template-columns:1fr; gap:2px}
+  .symgrid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+  .sym .nm{font-size:14px}
+  .shots.c3{grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px}
+  .shots.c3 figure:first-child{grid-column:1 / -1}
+  .shots.c3 figure:first-child .frame{max-width:240px}
+  .tbl{font-size:14px}
+  .tbl th,.tbl td{padding:8px 9px}
+  .tbl td:first-child{overflow-wrap:normal; hyphens:manual}
+  .console{max-width:340px; border-radius:34px; padding:10px}
+  .console iframe{display:none}
+  .poster{display:block}
+  .items li{grid-template-columns:minmax(0,1fr) auto}
+}
+@media (max-width:400px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+  .stat{padding:12px}
+  .stat .v{font-size:20px}
+  .shots.c2{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+  figcaption{font-size:12.5px}
+  .kw{font-size:15px}
+}
+
+/* ---------- print ---------- */
+@media print{
+  @page{size:A4 portrait; margin:12mm 12mm 15mm 12mm}
+  .pagebg{position:fixed; top:-20mm; left:-20mm; width:260mm; height:340mm; background:#252636; z-index:-1}
+  .play .under{display:none !important}
+  .symgrid{grid-template-columns:repeat(5,minmax(0,1fr)); gap:2.5mm}
+  .sym .body{padding:1.6mm 2mm 2mm; gap:1.2mm}
+  .sym .nm{font-size:8.4pt}
+  #symbols .two{margin-top:4mm !important}
+  #symbols .two .frame.portrait{max-width:50mm}
+  #symbols .two figure:last-child .frame{max-width:66mm; margin:0 auto}
+  #free-spins .shots.c3 .frame.portrait.sm{max-width:46mm}
+  #free-spins .shots.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .shots.c3 figure:first-child{grid-column:auto}
+  .hero .wrap{padding-top:6mm; padding-bottom:6mm}
+  .hero .phone{max-width:54mm}
+  .hero-logo{max-width:108mm}
+  .hero p{margin-top:2mm; margin-bottom:2mm}
+  .print-play .frame{max-width:42mm}
+  .symgrid{grid-template-columns:repeat(5,minmax(0,1fr)); gap:2.5mm}
+  .sym img{max-height:24mm; width:auto; max-width:100%; margin:0 auto; display:block}
+  #symbols .two .frame.portrait{max-width:44mm}
+  #symbols .two figure:last-child .frame{max-width:60mm; margin:0 auto}
+  .btn{white-space:nowrap}
+  .printfoot{display:flex; position:fixed; bottom:5mm; left:22mm; right:22mm; justify-content:space-between; font-size:7.5pt; color:#b9bac8}
+  .eyebrow{white-space:nowrap}
+  .cta{flex-wrap:nowrap}
+  .hero .phone{max-width:62mm}
+  footer .wrap{flex-direction:row}
+  .items{break-inside:avoid; page-break-inside:avoid}
+  html,body{background:var(--navy) !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; font-size:10pt; line-height:1.45}
+  .nav{display:none !important}
+  .wrap{max-width:none; padding:0 10mm}
+  .brandbar .wrap{min-height:0; padding-top:6mm; padding-bottom:4mm}
+  .tagline{display:block}
+  .hero .wrap{padding-top:8mm; padding-bottom:8mm; grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr); gap:8mm}
+  .hero p{font-size:10.5pt} .hero p.lead{font-size:11.5pt}
+  .hero-logo{max-width:120mm}
+  .phone{max-width:58mm; padding:2.5mm; border-radius:8mm}
+  .phone img{border-radius:6mm}
+  .btn{font-size:11pt; padding:2.5mm 6mm; box-shadow:none}
+  section{padding:7mm 0}
+  h2{font-size:17pt}
+  h3{font-size:12pt}
+  .intro{font-size:10.5pt}
+  .stats{grid-template-columns:repeat(4,minmax(0,1fr)); gap:3mm; margin-bottom:5mm}
+  .stat{padding:3mm 3.5mm} .stat .v{font-size:14pt} .stat .s{font-size:8pt} .stat .k{font-size:7.5pt}
+  .kv{grid-template-columns:repeat(2,minmax(0,1fr)); padding:1mm 5mm}
+  .kv div{grid-template-columns:34mm minmax(0,1fr); gap:3mm; padding:2mm 0}
+  .two{grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:6mm}
+  .two.wide-left{grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr)}
+  .two.txt-shots{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+  .grid3{grid-template-columns:repeat(3,minmax(0,1fr)); gap:4mm}
+  .feats{grid-template-columns:repeat(2,minmax(0,1fr)); gap:4mm}
+  .card,.feat{padding:4mm 4.5mm}
+  .symgrid{grid-template-columns:repeat(4,minmax(0,1fr)); gap:3mm; margin:4mm 0 3mm}
+  .sym .body{padding:2mm 2.5mm 2.5mm; gap:1.5mm}
+  .sym .nm{font-size:9pt} .pays .p{font-size:9pt} .pays .t{font-size:7pt} .sym .grp{font-size:7pt}
+  .tbl{font-size:9pt} .tbl th,.tbl td{padding:1.8mm 2.5mm}
+  .steps li{padding:2mm 3mm; grid-template-columns:8mm minmax(0,1fr); gap:3mm}
+  .steps .n{width:8mm; height:8mm; font-size:10pt}
+  .frame{padding:2mm; border-radius:4mm; box-shadow:none}
+  .frame img{border-radius:2.5mm}
+  .frame.portrait{max-width:62mm}
+  .frame.portrait.sm{max-width:52mm}
+  .shots.c3 figure:first-child .frame{max-width:52mm}
+  figcaption{font-size:8pt; margin-top:1.5mm}
+  .shots{gap:4mm}
+  .note,.demo-note{font-size:8.5pt}
+  .items li{padding:2mm 3.5mm}
+  /* keep blocks intact */
+  figure,.card,.feat,.stat,.sym,.steps li,.items li,.callout,.kv,.stats,tr,.tbl,.console,.print-play,.sec-h{break-inside:avoid; page-break-inside:avoid}
+  h2,h3,.sec-h{break-after:avoid; page-break-after:avoid}
+  p{orphans:3; widows:3}
+  .keep{break-inside:avoid; page-break-inside:avoid}
+  .pb{break-before:page; page-break-before:always}
+  /* play: no iframe in print */
+  .console,.cta-play-inline,.pdf{display:none !important}
+  .print-play{display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:8mm; align-items:center; margin-top:5mm}
+  .print-play .frame{max-width:60mm}
+  footer .wrap{padding-top:6mm; padding-bottom:6mm}
+}
+@media print{
+  .symgrid{grid-template-columns:repeat(5,minmax(0,1fr)) !important; gap:2.5mm !important}
+  .sym img{max-height:22mm !important; width:auto !important; margin:0 auto}
+  .print-play .frame{max-width:42mm !important}
+  #overview figure.land .frame{max-width:80mm; margin:0 auto}
+}
+@media print{
+  #overview .wrap{display:flex; flex-direction:column}
+  #overview .sec-h{order:1}
+  #overview .two{order:2}
+  #overview .stats{order:3; margin-top:5mm}
+}
+@media print{
+  .hero .phone{max-width:46mm !important}
+  .hero .wrap{padding-top:5mm !important; padding-bottom:5mm !important}
+  .hero-logo{max-width:100mm !important}
+}
+@media print{
+  .keephead{break-inside:avoid; page-break-inside:avoid}
+  #free-spins .two.txt-shots figure .frame.portrait.sm{max-width:50mm !important}
+}
+@media print{
+  #play .print-play .frame{max-width:100mm !important}
+  #play .print-play{grid-template-columns:minmax(0,1fr) minmax(0,0.85fr) !important}
+}
+</style>
+</head>
+<body>
+<div class="printfoot" aria-hidden="true"><span>Gordolicious · Game sheet · A Kaamos Studios game for Team México · Demo only, no real money</span></div>
+<div class="pagebg" aria-hidden="true"></div>
+
+<header class="brandbar">
+  <div class="wrap">
+    <div class="lockup" aria-label="Kaamos Studios × Team México">
+      <div class="kw">Kaamos <span>Studios</span></div>
+      <div class="x">×</div>
+      <img class="tm" src="assets/teammexico_logo.png" alt="TEAMMÉXICO.mx">
+    </div>
+    <div class="tagline">¡Métele y gana, campeón!</div>
+    <a class="pdf" href="Gordolicious_Game_Sheet.pdf">Download PDF</a>
+  </div>
+  <div class="flag"></div>
+</header>
+
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <a href="#overview">Overview</a>
+    <a href="#play">Play demo</a>
+    <a href="#key-facts">Key facts</a>
+    <a href="#how-to-play">How to play</a>
+    <a href="#symbols">Symbols</a>
+    <a href="#features">Features</a>
+    <a href="#free-spins">Bonus</a>
+    <a href="#bonus-buy">Bonus buy</a>
+    <a href="#cobrar">Cobrar</a>
+    <a href="#animations">Animations</a>
+    <a href="#maths">RTP &amp; maths</a>
+    <a href="#technical">Technical</a>
+    <a href="#brand">Brand</a>
+    <a href="#open-items">Open items</a>
+  </div>
+</nav>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Game sheet · Kaamos Studios for Team México</div>
+      <img class="hero-logo" src="assets/logo.webp" alt="Gordolicious logo">
+      <p class="summary">Game sheet for the Gordolicious slot by Kaamos Studios for Team México: overview, every mechanic and feature, symbol paytable, bonus, Cobrar, maths and open items. Screenshots from the playable demo build, 17 Dec 2026.</p>
+      <p class="lead"><strong>Giros Gratis (Free Spins).</strong> A 6x5 scatter-pays slot with tumbles, starring Gordo, Team México's influencer, in a purple, pink and yellow neon donut shop.</p>
+      <p>Spanish (Mexico) first, with an English toggle. Built by Kaamos Studios as a second product in the Gordolicious brand, alongside the original Gordolicious crash game by TEAMMÉXICO.mx.</p>
+      <div class="cta">
+        <a class="btn" href="https://lloydslade85.github.io/Gordolicious/" target="_blank" rel="noopener">▶ Jugar demo / Play demo</a>
+        <a class="btn ghost" href="#key-facts">View game sheet</a>
+      </div>
+      <p class="demo-note">Play the demo: <a href="https://lloydslade85.github.io/Gordolicious/">lloydslade85.github.io/Gordolicious/</a>. Demo credits only, no real money, 18+.</p>
+    </div>
+    <figure>
+      <div class="phone"><!-- img: base_mobile.webp --><img src="assets/base_mobile.webp" alt="Base game mobile"></div>
+      <figcaption>Base game, mobile portrait</figcaption>
+    </figure>
+  </div>
+</div>
+
+<main>
+
+<section id="overview">
+  <div class="wrap">
+    <div class="sec-h"><span class="num">01</span><h2>Game overview</h2></div>
+    <div class="stats">
+      <div class="stat"><div class="k">Grid</div><div class="v">6x5</div><div class="s">30 positions</div></div>
+      <div class="stat"><div class="k">RTP builds</div><div class="v">96 / 95 / 94%</div><div class="s">Design targets, not certified</div></div>
+      <div class="stat"><div class="k">Volatility</div><div class="v">Medium-high</div><div class="s">Design target</div></div>
+      <div class="stat"><div class="k">Max win</div><div class="v">5,000x</div><div class="s">bet</div></div>
+    </div>
+    <div class="two">
+      <div>
+        <p>Gordolicious brings the donut shop, the eating contest and the cash-out moment of the Gordolicious crash game into a slot. Gordo leans over the top of the reel frame and reacts live to every spin. His sign shows the running multiplier during the free spins.</p>
+        <p>The game is aimed at casual fans of the ambassador: small bets, short sessions, arriving from the crash game and the social campaign. Wins come from matching symbols anywhere on the grid, tumbles keep a spin going, and golden multiplier donuts and Gordo's own features add the big moments.</p>
+        <p>Gordo's catchphrases, including "¡Cómele, campeón!", appear on the win screens.</p>
+      </div>
+      <figure class="land"><div class="frame"><!-- img: desktop_base.webp --><img src="assets/desktop_base.webp" alt="Desktop base game"></div><figcaption>Base game, desktop, with the Hambre (hunger) meter</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="play" class="play">
+  <div class="wrap">
+    <div class="sec-h"><span class="num">02</span><h2>Play the demo</h2></div>
+    <p class="intro">Play the Gordolicious demo right here. Demo credits only, no real money, 18+.</p>
+    <div class="console">
+      <div class="screen">
+        <iframe src="../" title="Gordolicious demo" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>
+        <a class="poster" href="https://lloydslade85.github.io/Gordolicious/" target="_blank" rel="noopener" aria-label="Jugar demo / Play demo">
+          <!-- img: base_mobile.webp --><img src="assets/base_mobile.webp" alt="Gordolicious demo, base game">
+          <span class="btn tap">▶ Jugar demo / Play demo</span>
+        </a>
+      </div>
+    </div>
+    <p class="under">Or open it in a new tab: <a href="https://lloydslade85.github.io/Gordolicious/" target="_blank" rel="noopener">lloydslade85.github.io/Gordolicious/</a></p>
+    <div class="print-play">
+      <figure><div class="frame portrait"><!-- img: base_mobile.webp --><img src="assets/base_mobile.webp" alt="Gordolicious demo, base game"></div><figcaption>Base game, mobile portrait</figcaption></figure>
+      <div>
+        <h3>Play the demo online</h3>
+        <p><a href="https://lloydslade85.github.io/Gordolicious/">https://lloydslade85.github.io/Gordolicious/</a></p>
+        <p class="demo-note">Demo credits only, no real money, 18+.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="key-facts" class="alt">
+  <div class="wrap">
+    <div class="keephead"><div class="sec-h"><span class="num">03</span><h2>Key facts</h2></div>
+    <div class="kv">
+      <div><div class="k">Grid</div><div class="v">6 columns x 5 rows (30 positions)</div></div>
+      <div><div class="k">Win type</div><div class="v">Scatter pays: 8 or more matching symbols anywhere</div></div>
+      <div><div class="k">Tumbles</div><div class="v">Yes (cascadas)</div></div>
+      <div><div class="k">RTP builds</div><div class="v">96% / 95% / 94% (operator choice). Design targets, not certified</div></div>
+      <div><div class="k">Volatility</div><div class="v">Medium-high (design target)</div></div>
+      <div><div class="k">Max win</div><div class="v">5,000x bet</div></div>
+      <div><div class="k">Bonus</div><div class="v">Giros Gratis (Free Spins): Buffet (15) or Vitrina (8)</div></div>
+      <div><div class="k">Bonus buy</div><div class="v">Standard 100x bet, Super 300x bet</div></div>
+      <div><div class="k">Gamble</div><div class="v">Cobrar, optional crash-style gamble after the bonus</div></div>
+      <div><div class="k">Bet steps (demo)</div><div class="v">$2 to $500 MXN. Final limits: [TBC] by Team México</div></div>
+      <div><div class="k">Languages</div><div class="v">Spanish (Mexico), English toggle</div></div>
+      <div><div class="k">Platform</div><div class="v">HTML5, mobile portrait and landscape, desktop</div></div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section id="how-to-play">
+  <div class="wrap">
+    <div class="sec-h"><span class="num">04</span><h2>How to play</h2></div>
+    <ol class="steps">
+      <li><span class="n">1</span><div><span class="t">Set the bet.</span> Use − and + to choose the bet in MXN, then press GIRAR (spin).</div></li>
+      <li><span class="n">2</span><div><span class="t">Symbols drop in.</span> 30 symbols fill the 6x5 grid.</div></li>
+      <li><span class="n">3</span><div><span class="t">Wins pay anywhere.</span> 8 or more matching symbols anywhere on the grid pay, in three tiers: 8-9, 10-11 and 12 or more.</div></li>
+      <li><span class="n">4</span><div><span class="t">Tumble.</span> Winning symbols burst, the symbols above fall and new ones drop in. This repeats until no new win lands.</div></li>
+      <li><span class="n">5</span><div><span class="t">Multiplier donuts.</span> Golden donuts left on the grid are then applied to the spin's total win.</div></li>
+      <li><span class="n">6</span><div><span class="t">Scatters.</span> Gordo scatters are counted once the tumbles finish. 4 or more open Giros Gratis (Free Spins).</div></li>
+    </ol>
+    <p class="note">Controls: AUTO (autoplay), TURBO (faster play), sound on/off, EN/ES language toggle, the paytable (i) and settings. COMPRAR BONO (buy bonus) and APUESTA EXTRA (ante bet) sit beside the spin button.</p>
+  </div>
+</section>
+
+<section id="symbols" class="alt">
+  <div class="wrap">
+    <div class="sec-h"><span class="num">05</span><h2>Symbols and paytable</h2></div>
+    <p class="intro">11 paying symbols in three groups (high, mid, low), plus two special symbols: the Gordo scatter and the golden multiplier donut. Pays are multiples of the total bet, as shown in the live demo paytable at the 96% setting.</p>
+    <div class="symgrid">
+      <div class="sym"><!-- img: sym_H1.webp --><img src="assets/sym_H1.webp" alt="H1 Gold chain + donut medallion"><div class="body"><span class="grp g-high">High</span><div class="nm"><span class="id">H1</span>Gold chain + donut medallion</div><div class="pays"><div><span class="t">8-9</span><span class="p">6.02x</span></div><div><span class="t">10-11</span><span class="p">15.48x</span></div><div><span class="t">12+</span><span class="p">30.1x</span></div></div></div></div>
+      <div class="sym"><!-- img: sym_H2.webp --><img src="assets/sym_H2.webp" alt="H2 Brown aviators"><div class="body"><span class="grp g-high">High</span><div class="nm"><span class="id">H2</span>Brown aviators</div><div class="pays"><div><span class="t">8-9</span><span class="p">3.01x</span></div><div><span class="t">10-11</span><span class="p">7.31x</span></div><div><span class="t">12+</span><span class="p">18.06x</span></div></div></div></div>
+      <div class="sym"><!-- img: sym_H3.webp --><img src="assets/sym_H3.webp" alt="H3 Crown donut"><div class="body"><span class="grp g-high">High</span><div class="nm"><span class="id">H3</span>Crown donut</div><div class="pays"><div><span class="t">8-9</span><span class="p">2.41x</span></div><div><span class="t">10-11</span><span class="p">6.02x</span></div><div><span class="t">12+</span><span class="p">15.05x</span></div></div></div></div>
+      <div class="sym"><!-- img: sym_M1.webp --><img src="assets/sym_M1.webp" alt="M1 Concha"><div class="body"><span class="grp g-mid">Mid</span><div class="nm"><span class="id">M1</span>Concha</div><div class="pays"><div><span class="t">8-9</span><span class="p">1.55x</span></div><div><span class="t">10-11</span><span class="p">3.01x</span></div><div><span class="t">12+</span><span class="p">9.03x</span></div></div></div></div>
+      <div class="sym"><!-- img: sym_M2.webp --><img src="assets/sym_M2.webp" alt="M2 Churros + chocolate dip"><div class="body"><span class="grp g-mid">Mid</span><div class="nm"><span class="id">M2</span>Churros + chocolate dip</div><div class="pays"><div><span class="t">8-9</span><span class="p">1.2x</span></div><div><span class="t">10-11</span><span class="p">2.41x</span></div><div><span class="t">12+</span><span class="p">7.22x</span></div></div></div></div>
+      <div class="sym"><!-- img: sym_M3.webp --><img src="assets/sym_M3.webp" alt="M3 Tres leches slice"><div class="body"><span class="grp g-mid">Mid</span><div class="nm"><span class="id">M3</span>Tres leches slice</div><div class="pays"><div><span class="t">8-9</span><span class="p">0.95x</span></div><div><span class="t">10-11</span><span class="p">1.81x</span></div><div><span class="t">12+</span><span class="p">6.02x</span></div></div></div></div>
+      <div class="sym"><!-- img: sym_L1.webp --><img src="assets/sym_L1.webp" alt="L1 Mazapan"><div class="body"><span class="grp g-low">Low</span><div class="nm"><span class="id">L1</span>Mazapan</div><div class="pays"><div><span class="t">8-9</span><span class="p">1.29x</span></div><div><span class="t">10-11</span><span class="p">2.15x</span></div><div><span class="t">12+</span><span class="p">6.88x</span></div></div></div></div>
+      <div class="sym"><!-- img: sym_L2.webp --><img src="assets/sym_L2.webp" alt="L2 Spiral lollipop"><div class="body"><span class="grp g-low">Low</span><div class="nm"><span class="id">L2</span>Spiral lollipop</div><div class="pays"><div><span class="t">8-9</span><span class="p">1.03x</span></div><div><span class="t">10-11</span><span class="p">1.72x</span></div><div><span class="t">12+</span><span class="p">5.16x</span></div></div></div></div>
+      <div class="sym"><!-- img: sym_L3.webp --><img src="assets/sym_L3.webp" alt="L3 Gansito-style cake"><div class="body"><span class="grp g-low">Low</span><div class="nm"><span class="id">L3</span>Gansito-style cake</div><div class="pays"><div><span class="t">8-9</span><span class="p">1.01x</span></div><div><span class="t">10-11</span><span class="p">1.38x</span></div><div><span class="t">12+</span><span class="p">4.3x</span></div></div></div></div>
+      <div class="sym"><!-- img: sym_L4.webp --><img src="assets/sym_L4.webp" alt="L4 Pan de muerto"><div class="body"><span class="grp g-low">Low</span><div class="nm"><span class="id">L4</span>Pan de muerto</div><div class="pays"><div><span class="t">8-9</span><span class="p">1.01x</span></div><div><span class="t">10-11</span><span class="p">1.2x</span></div><div><span class="t">12+</span><span class="p">3.44x</span></div></div></div></div>
+      <div class="sym"><!-- img: sym_L5.webp --><img src="assets/sym_L5.webp" alt="L5 Pink sprinkle donut"><div class="body"><span class="grp g-low">Low</span><div class="nm"><span class="id">L5</span>Pink sprinkle donut</div><div class="pays"><div><span class="t">8-9</span><span class="p">1.01x</span></div><div><span class="t">10-11</span><span class="p">1.12x</span></div><div><span class="t">12+</span><span class="p">2.58x</span></div></div></div></div>
+      <div class="sym"><!-- img: sym_SC.webp --><img src="assets/sym_SC.webp" alt="Gordo scatter"><div class="body"><span class="grp g-special">Special</span><div class="nm">Gordo scatter</div><div class="pays"><div><span class="t">4</span><span class="p">3x</span></div><div><span class="t">5</span><span class="p">5x</span></div><div><span class="t">6</span><span class="p">100x</span></div></div></div></div>
+      <div class="sym"><!-- img: sym_MULT.webp --><img src="assets/sym_MULT.webp" alt="Golden multiplier donut"><div class="body"><span class="grp g-special">Special</span><div class="nm">Golden multiplier donut</div><div class="pays one"><div><span class="t">Value</span><span class="p">x2 to x100</span></div></div></div></div>
+    </div>
+    <p class="note">These pays come from the demo's placeholder maths and will be re-tuned in the maths build. The structure (11 paying symbols, three tiers) is the current build.</p>
+    <div class="two" style="margin-top:26px">
+      <figure><div class="frame portrait"><!-- img: paytable.webp --><img src="assets/paytable.webp" alt="Paytable"></div><figcaption>Tabla de pagos (paytable), Spanish</figcaption></figure>
+      <figure><div class="frame"><!-- img: symbols_sheet.webp --><img src="assets/symbols_sheet.webp" alt="Symbol set"></div><figcaption>Symbol set</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div id="tumbles" class="sec-h"><span class="num">06</span><h2>Tumbles (cascadas)</h2></div>
+    <div class="two txt-shots">
+      <div>
+        <p>After every win, the winning symbols burst and disappear. Symbols above fall into the gaps and new symbols drop in from the top. If the new grid makes another win, it pays and tumbles again.</p>
+        <p>A single spin can chain several tumbles. Gordo scatters and golden multiplier donuts are never removed by tumbles.</p>
+        <p>Big wins are celebrated in three tiers: ¡GRAN GANANCIA! (big win), ¡MEGA GANANCIA! (mega win) and ¡ÉPICA GANANCIA! (epic win), followed by ¡GANANCIA MÁXIMA! when the 5,000x max win is reached.</p>
+      </div>
+      <div class="shots c2">
+        <figure><div class="frame portrait sm"><!-- img: tumble.webp --><img src="assets/tumble.webp" alt="Tumble"></div><figcaption>Tumble refill</figcaption></figure>
+        <figure><div class="frame portrait sm"><!-- img: big_win.webp --><img src="assets/big_win.webp" alt="Big win"></div><figcaption>¡Gran ganancia! big win screen</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="grid3 keep" style="margin-top:36px">
+      <div class="card game-card" id="multipliers">
+        <h3>Multiplier donuts and Gordo eating</h3>
+        <p>Golden multiplier donuts can land on any spin or tumble, with a value from x2 to x100. They stay on the grid until the tumbles end.</p>
+        <p>If the spin has a win, Gordo eats every golden donut, their values are added together, and the spin's total win is multiplied by the sum. If the spin has no win, the donuts do nothing.</p>
+      </div>
+      <div class="card game-card" id="gordo-feature">
+        <h3>Gordo feature: Throw and Clear-out</h3>
+        <p>On any base game spin, before the result is evaluated, Gordo can step in with one of two features:</p>
+        <p><b>Lanzamiento (Throw).</b> Gordo throws 1 to 3 golden multiplier donuts onto the grid.</p>
+        <p><b>Limpieza (Clear-out).</b> Gordo removes all low symbols of one or two types, and the grid refills, raising the chance of a win.</p>
+      </div>
+      <div class="card game-card" id="ante">
+        <h3>Ante bet (apuesta extra)</h3>
+        <p>A toggle that raises the cost of each spin by 25% and doubles the chance of triggering the bonus. Pays are still calculated on the base bet, and the RTP is the same as normal play. Bonus buys are disabled while the ante bet is on.</p>
+        <h3 id="scatter" style="margin-top:16px">Scatter trigger</h3>
+        <p>The Gordo symbol is the scatter. 4, 5 or 6 Gordos in the base game pay 3x, 5x or 100x the bet and open the bonus, Giros Gratis (Free Spins). Scatters are counted after the tumbles finish.</p>
+      </div>
+    </div>
+
+    <div class="two txt-shots" id="hunger" style="margin-top:36px">
+      <div>
+        <h3>Hunger meter (medidor de hambre)</h3>
+        <p>Every golden donut Gordo eats adds to the Hambre meter beside the reels. When the meter fills, the next spin is a guaranteed feature spin: a Throw with a guaranteed win. The meter then resets.</p>
+        <p>The meter is kept per bet level, so progress made at one stake cannot be used at another. In the design it also carries over between sessions for the same player and stake.</p>
+      </div>
+      <div class="shots c2">
+        <figure><div class="frame portrait sm"><!-- img: hunger_full.webp --><img src="assets/hunger_full.webp" alt="Hunger meter full"></div><figcaption>Hunger meter full: the next spin is a guaranteed Throw</figcaption></figure>
+        <figure><div class="frame portrait sm"><!-- img: ante_on.webp --><img src="assets/ante_on.webp" alt="Ante bet on"></div><figcaption>Apuesta extra (ante bet) on</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="free-spins" class="alt">
+  <div class="wrap">
+    <div class="keephead"><div class="sec-h"><span class="num">07</span><h2>Bonus: Giros Gratis (Free Spins)</h2></div>
+    <p class="intro">After the trigger, the player picks one of two bonuses. Both have the same RTP and differ in volatility: "Mismo RTP, distinta emoción" (same RTP, different thrill).</p>
+    <div class="shots c3" style="margin:24px 0">
+      <figure><div class="frame portrait sm"><!-- img: pick_bonus.webp --><img src="assets/pick_bonus.webp" alt="Pick your bonus"></div><figcaption>¡Elige tu bonus! (pick your bonus)</figcaption></figure>
+      <figure><div class="frame portrait sm"><!-- img: freespins_buffet.webp --><img src="assets/freespins_buffet.webp" alt="Buffet free spins"></div><figcaption>Buffet free spins, multiplier on Gordo's sign</figcaption></figure>
+      <figure><div class="frame portrait sm"><!-- img: vitrina_intro.webp --><img src="assets/vitrina_intro.webp" alt="Vitrina intro"></div><figcaption>Vitrina intro, 8 free spins</figcaption></figure>
+    </div>
+    </div>
+    <table class="tbl">
+      <tr><th></th><th>Buffet</th><th>Vitrina</th></tr>
+      <tr><td><b>Free spins</b></td><td>15</td><td>8</td></tr>
+      <tr><td><b>Multiplier</b></td><td>Gordo eats each golden donut. Its value joins a total multiplier that never resets during the bonus.</td><td>Golden donuts stick to the grid for the whole bonus. Every winning spin is multiplied by the sum of all stuck donuts.</td></tr>
+      <tr><td><b>When it applies</b></td><td>On winning spins where at least one new golden donut lands</td><td>On every winning spin once a donut is stuck</td></tr>
+      <tr><td><b>Retrigger</b></td><td>3 or more scatters add 5 spins</td><td>3 or more scatters add 3 spins</td></tr>
+      <tr><td><b>Feel</b></td><td>Steadier, builds over time</td><td>Wilder, fewer spins, higher ceiling</td></tr>
+      <tr><td><b>RTP</b></td><td>Same</td><td>Same</td></tr>
+    </table>
+    <div class="two txt-shots">
+      <div class="card">
+        <p>In Vitrina a stuck donut holds its position for the rest of the bonus, so the playable grid shrinks as the multiplier grows. The current build allows up to 4 stuck donuts in Vitrina.</p>
+        <p>The running multiplier is shown on Gordo's sign and in the MULTI counter under the reels. At the end, the bonus total screen shows the win, the bonus, the multiplier and the number of spins, with CONTINUAR (continue) or ARRIESGAR (gamble, which opens Cobrar).</p>
+      </div>
+      <figure><div class="frame portrait sm"><!-- img: freespins_mult.webp --><img src="assets/freespins_mult.webp" alt="Free spins multiplier donut"></div><figcaption>Free spins with a multiplier donut on the grid</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="bonus-buy">
+  <div class="wrap">
+    <div class="sec-h"><span class="num">08</span><h2>Bonus buy and super buy</h2></div>
+    <div class="two wide-left">
+      <div>
+        <table class="tbl">
+          <tr><th>Buy</th><th>Price</th><th>What the player gets</th></tr>
+          <tr><td>Estándar (Standard)</td><td>100x bet</td><td>The full bonus. The player picks Buffet or Vitrina.</td></tr>
+          <tr><td>Súper (Super)</td><td>300x bet</td><td>Buffet starting with x36 already banked, or Vitrina with 2 donuts already stuck.</td></tr>
+        </table>
+        <p>Both buys are designed to return the same RTP as the base game in each build. Buys are not available while the ante bet is on.</p>
+      </div>
+      <figure><div class="frame portrait"><!-- img: buy_menu.webp --><img src="assets/buy_menu.webp" alt="Buy menu"></div><figcaption>Comprar bono (buy bonus)</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="cobrar" class="alt">
+  <div class="wrap">
+    <div class="sec-h"><span class="num">09</span><h2>Cobrar: Gordo's eating-contest crash round</h2></div>
+    <div class="two txt-shots">
+      <div>
+        <p>After the bonus total, the player may risk the win on an eating-contest crash round, echoing the original Gordolicious crash game. Gordo eats donuts from a stack, and each bite raises the multiplier, which climbs from 1.00x. A history row at the top shows recent results.</p>
+        <ol class="steps">
+          <li><span class="n">1</span><div><span class="t">Choose the stake.</span> LA MITAD (half) or TODO (all) of the bonus win, or NO, GRACIAS (no thanks), the default, which keeps the win.</div></li>
+          <li><span class="n">2</span><div><span class="t">The multiplier rises.</span> After the 'Tres, dos, ¡a comer!' countdown, Gordo eats and the multiplier climbs from 1.00x on the chart. He sweats as it climbs.</div></li>
+          <li><span class="n">3</span><div><span class="t">Cash out.</span> Tap ¡COBRAR!, which shows the live payout, before it crashes to win the stake times the multiplier showing. Auto cash-out chips can cash out automatically at a chosen multiplier.</div></li>
+          <li><span class="n">4</span><div><span class="t">Crash.</span> If it crashes first, Gordo is stuffed and the stack topples (¡SE CAYÓ!), and the staked amount is lost. A cash-out at 10x or more gets a big cheer from Gordo. A player who staked half keeps the other half.</div></li>
+        </ol>
+        <p>Cobrar is always optional. It is designed to pay back at the game's RTP, so it changes volatility but not the house edge. A cap keeps the result within the 5,000x max win.</p>
+      </div>
+      <div class="shots c2">
+        <figure><div class="frame portrait sm"><!-- img: cobrar_choose.webp --><img src="assets/cobrar_choose.webp" alt="Cobrar climbing"></div><figcaption>Cobrar climbing: 5.28x, Gordo eating, ¡COBRAR! shows the live payout</figcaption></figure>
+        <figure><div class="frame portrait sm"><!-- img: crash_lockup.webp --><img src="assets/crash_lockup.webp" alt="Cobrar crash"></div><figcaption>Cobrar crash: ¡SE CAYÓ!, the stack topples</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="animations">
+  <div class="wrap">
+    <div class="sec-h"><span class="num">10</span><h2>Animations</h2></div>
+    <p class="intro">Gordo is animated throughout: an opening, the scatter trigger, the bonus intro, eating (chomp), big wins, Throw, Clear-out, the hunger meter filling, the Cobrar moments and the max win finale. Text is drawn by the game, never baked into the video.</p>
+    <div class="grid3" style="margin-top:24px; align-items:start">
+      <figure class="land"><div class="frame"><!-- img: opening_poster.webp --><img src="assets/opening_poster.webp" alt="Opening animation poster"></div><figcaption>Opening</figcaption></figure>
+      <figure><div class="frame"><!-- img: anim_sheet.webp --><img src="assets/anim_sheet.webp" alt="Animation sheet"></div><figcaption>Gordo animation set</figcaption></figure>
+      <figure><div class="frame portrait sm"><!-- img: settings_rtp.webp --><img src="assets/settings_rtp.webp" alt="Settings"></div><figcaption>Ajustes (settings): RTP build</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="maths" class="alt">
+  <div class="wrap">
+    <div class="sec-h"><span class="num">11</span><h2>RTP and maths</h2></div>
+    <div class="callout"><b>Preliminary simulation, not certified.</b> All RTP and frequency figures below are design targets or results from a non-certified simulation of the demo model. None are certified values.</div>
+    <p>Three builds are planned: 96%, 95% and 94% RTP. Each keeps the same split of return between sources, the same volatility profile and the same 5,000x max win. The 95% and 94% builds scale every source by the same factor.</p>
+    <div class="two">
+      <table class="tbl">
+        <tr><th>Return source (design budget)</th><th class="n">Share of return</th><th class="n">RTP points at 96%</th></tr>
+        <tr><td>Symbol wins (base game)</td><td class="n">45%</td><td class="n">43.2</td></tr>
+        <tr><td>Multiplier donuts (base game)</td><td class="n">8%</td><td class="n">7.7</td></tr>
+        <tr><td>Random Gordo feature</td><td class="n">4%</td><td class="n">3.8</td></tr>
+        <tr><td>Hunger meter</td><td class="n">3%</td><td class="n">2.9</td></tr>
+        <tr><td>Bonus, including scatter pays</td><td class="n">40%</td><td class="n">38.4</td></tr>
+        <tr><td><b>Total</b></td><td class="n"><b>100%</b></td><td class="n"><b>96.0</b></td></tr>
+      </table>
+      <table class="tbl">
+        <tr><th>Measure</th><th>Design target</th><th>Preliminary simulation, not certified</th></tr>
+        <tr><td>Base RTP, 96% build</td><td>96%</td><td>96.5%</td></tr>
+        <tr><td>Base RTP, 95% build</td><td>95%</td><td>95.4%</td></tr>
+        <tr><td>Base RTP, 94% build</td><td>94%</td><td>95.0%</td></tr>
+        <tr><td>Volatility (standard deviation per spin)</td><td>9x to 11x bet</td><td>about 7.8x</td></tr>
+        <tr><td>Natural bonus frequency</td><td>1 in 180 spins</td><td>about 1 in 180</td></tr>
+        <tr><td>Natural bonus average</td><td>about 69x bet</td><td>about 67x</td></tr>
+        <tr><td>Highest win seen</td><td>5,000x cap</td><td>about 2,200x</td></tr>
+      </table>
+    </div>
+    <p>The maths model for the agreed specification is not built yet. The plan is to rebuild it on reel strips, tune each source against the budget, and verify with large-scale simulation before any figure is quoted outside the team, followed by independent test lab certification.</p>
+  </div>
+</section>
+
+<section id="technical">
+  <div class="wrap">
+    <div class="sec-h"><span class="num">12</span><h2>Technical</h2></div>
+    <div class="two">
+      <table class="tbl">
+        <tr><td class="k">Technology</td><td>HTML5 (single web build), plays in the mobile browser</td></tr>
+        <tr><td class="k">Layouts</td><td>Mobile portrait, mobile landscape, desktop</td></tr>
+        <tr><td class="k">Languages</td><td>Spanish (Mexico) default, English toggle</td></tr>
+        <tr><td class="k">Currency display</td><td>MXN</td></tr>
+        <tr><td class="k">Features in the demo</td><td>Autoplay, turbo, sound toggle, paytable, settings with RTP build, tips</td></tr>
+        <tr><td class="k">Demo labelling</td><td>Demo credits, no real money, 18+</td></tr>
+        <tr><td class="k">Game server</td><td>Planned on the Kaamos game server (RGS). Integration: [TBC]</td></tr>
+      </table>
+      <figure class="land"><div class="frame"><!-- img: landscape.webp --><img src="assets/landscape.webp" alt="Landscape"></div><figcaption>Mobile landscape</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="brand" class="alt">
+  <div class="wrap">
+    <div class="sec-h"><span class="num">13</span><h2>Brand continuity with Team México</h2></div>
+    <div class="card" style="max-width:900px">
+      <p>Team México (teammexico.mx) runs sportsbook, casino, live casino and poker, and Gordo is its brand ambassador. The original Gordolicious crash game carries the "By TEAMMÉXICO.mx" lockup.</p>
+      <p>The slot keeps the Gordolicious donut theme and brings back the crash game's cash-out moment as Cobrar. Its tone matches Team México's informal Mexican style, as in "¡Métele y gana, campeón!".</p>
+      <p>The slot logo and the crash game logo are different designs. Whether to match them or add the "By TEAMMÉXICO.mx" line is open: [TBC].</p>
+    </div>
+  </div>
+</section>
+
+<section id="open-items">
+  <div class="wrap">
+    <div class="sec-h"><span class="num">14</span><h2>Open items</h2></div>
+    <ul class="items">
+      <li><div><span class="t">Certified maths.</span> Maths model to the agreed specification, large-scale verification and test lab certification.</div><span class="pill">[TBC]</span></li>
+      <li><div><span class="t">Mexico compliance.</span> Check of minimum RTP, bonus buy, gamble features, max win disclosure and persistent meter state against Mexican rules.</div><span class="pill">[TBC]</span></li>
+      <li><div><span class="t">Default RTP build.</span> Which of 96%, 95% or 94% Team México wants as default.</div><span class="pill">[TBC]</span></li>
+      <li><div><span class="t">Bet limits.</span> Final minimum and maximum bets in MXN.</div><span class="pill">[TBC]</span></li>
+      <li><div><span class="t">Release and branding.</span> Kaamos Studios title or Team México white label, and the logo lockup.</div><span class="pill">[TBC]</span></li>
+      <li><div><span class="t">Launch scope.</span> Whether all new mechanics and the opening intro are in the first release.</div><span class="pill">[TBC]</span></li>
+      <li><div><span class="t">Test lab and standard.</span> Which lab certifies the game, and to which standard.</div><span class="pill">[TBC]</span></li>
+    </ul>
+    <p class="note">Sources: Gordolicious game design and maths specification (17 Dec 2026), the live demo build at <a href="https://lloydslade85.github.io/Gordolicious/">lloydslade85.github.io/Gordolicious</a>, and demo simulation results (17 Dec 2026). Status as of 17 Dec 2026.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="flag"></div>
+  <div class="wrap">
+    <div>
+      <div class="foot-main">A Kaamos Studios game for Team México · Demo only, no real money</div>
+      <div class="foot-sub">Gordolicious · Game sheet · Status as of 17 Dec 2026</div>
+    </div>
+    <div class="lockup">
+      <div class="kw">Kaamos <span>Studios</span></div>
+      <div class="x">×</div>
+      <img class="tm" src="assets/teammexico_logo.png" alt="TEAMMÉXICO.mx">
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.nav a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function upd(){
+    var y=window.scrollY+90, idx=0;
+    secs.forEach(function(s,i){ if(s && s.getBoundingClientRect().top+window.scrollY<=y) idx=i; });
+    links.forEach(function(a,i){ a.classList.toggle('on', i===idx); });
+    var on=links[idx], nav=document.querySelector('.nav .wrap');
+    if(on && nav.scrollWidth>nav.clientWidth){ var l=on.offsetLeft-nav.clientWidth/2+on.offsetWidth/2; nav.scrollTo({left:l,behavior:'smooth'}); }
+  }
+  window.addEventListener('scroll',upd,{passive:true}); window.addEventListener('resize',upd); upd();
+})();
+<\/script>
+</body>
+</html>
