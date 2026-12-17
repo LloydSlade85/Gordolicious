@@ -168,8 +168,8 @@ body.fs #spots{opacity:1}
 #gordo img.pose{transition:opacity .22s}
 #gordo img.pose.off{opacity:0}
 #sign{opacity:0;transition:opacity .25s}
-body.gmsign:not(.eating) #sign{opacity:1}
-body.gmsign:not(.eating) #gordo .bob{opacity:0;transition:opacity .25s}
+body.gmsign #sign{opacity:1}
+body.gmsign #gordo .bob{opacity:0;transition:opacity .25s}
 #gordo .bob{transition:opacity .25s}
 #gordo.squash .bob{animation:lsquash .42s cubic-bezier(.3,1.4,.5,1)}
 #gordo.hype .bob{animation:lhype .5s ease-in-out 3}
@@ -248,7 +248,7 @@ body.fs #fsbar{display:flex}
 #fsbar div{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;background:rgba(20,6,45,.8);border:2px solid var(--pink);border-radius:12px;padding:4px 6px;box-shadow:0 0 12px rgba(255,79,184,.7);overflow:hidden}
 #fsbar span,#fsbar b{white-space:nowrap}
 #fsbar b{font-weight:400;color:var(--yellow);font-size:1.15em;margin-left:0}
-body.gmsign:not(.eating) #gordo{visibility:hidden}
+body.gmsign #gordo{visibility:hidden}
 
 /* eat stage */
 #eat{position:absolute;inset:3px;border-radius:14px;z-index:6;display:none;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,rgba(20,4,44,.0),rgba(20,4,44,.28))}
@@ -788,7 +788,7 @@ function fxLoop(){fxOn=true;cx.clearRect(0,0,innerWidth,innerHeight);
   P=P.filter(p=>p.life>0&&p.y<innerHeight+80);
   if(P.length||raining>performance.now())requestAnimationFrame(fxLoop);else{fxOn=false;cx.clearRect(0,0,innerWidth,innerHeight);}}
 function kick(){if(!fxOn)requestAnimationFrame(fxLoop);}
-function burst(x,y,n,opt){opt=opt||{};for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=(opt.v||5)*(.4+Math.random());
+function burst(x,y,n,opt){opt=opt||{};if(P.length>100)return;n=Math.min(n,24);for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=(opt.v||5)*(.4+Math.random());
   P.push({k:Math.random()<.7?'spr':(Math.random()<.5?'dot':'star'),c:(opt.c||SPR)[Math.floor(Math.random()*(opt.c||SPR).length)],x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(opt.up||2),g:opt.g==null?.18:opt.g,r:Math.random()*6,vr:(Math.random()-.5)*.4,s:(opt.s||4)*(.6+Math.random()*.8),life:50+Math.random()*30});}
   if(opt.ring)P.push({k:'ring',c:opt.ring,x,y,vx:0,vy:0,g:0,r:0,vr:0,s:12,life:28,L:28});kick();}
 function rain(ms){/* donut rain removed (Lloyd, 17 Dec) */}
@@ -803,8 +803,25 @@ let shownWin=0;
 function showWin(v,ms){const from=shownWin;shownWin=v;return countTo($('#win'),from,v,ms||500);}
 let toastT;
 function toast(txt,ms){const el=$('#toast');el.textContent=txt;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),sp(ms||750));}
-let gmVis=false;
-function setGm(v,on){const g=$('#gm');gmVis=!!on;document.body.classList.toggle('gmsign',!!on&&!!ASSETS.sign);if(!on)document.body.classList.remove('eating');g.textContent='x'+v;g.classList.toggle('on',!!on);g.classList.remove('bump');void g.offsetWidth;g.classList.add('bump');$('#fsm').textContent='x'+v;}
+const GM={v:0,on:false};
+function renderGm(bump){
+  const g=document.getElementById('gm'); if(!g) return;
+  const label='x'+GM.v;
+  const show=!!(GM.on&&ASSETS.sign);
+  document.body.classList.toggle('gmsign',show);
+  if(!GM.on) document.body.classList.remove('eating');
+  if(g.textContent!==label) g.textContent=label;
+  const fsm=document.getElementById('fsm'); if(fsm&&fsm.textContent!==label) fsm.textContent=label;
+  g.classList.toggle('on',!!GM.on);
+  if(bump){g.classList.remove('bump');void g.offsetWidth;g.classList.add('bump');}
+}
+window.renderGm=function(){renderGm(false);};
+function setGm(v,on){
+  const nv=Math.round(+v||0), non=on===undefined?GM.on:!!on;
+  const changed=nv!==GM.v||non!==GM.on;
+  GM.v=nv; GM.on=non;
+  renderGm(changed);
+}
 
 /* ===================== GORDO LEANING ON THE FRAME: pose reactions ===================== */
 const GZ={pose:'idle',front:1,timer:0};let BOOTED=false;
@@ -888,7 +905,7 @@ async function flyArc(n,tx,ty,k){
   for(let i=0;i<=14;i++){const u=i/14,x=2*(1-u)*u*cx_+u*u*dx,y=2*(1-u)*u*cy_+u*u*dy,s=u<.4?1+u*.9:1.36-(u-.4)*1.7;kf.push({transform:'translate('+x+'px,'+y+'px) rotate('+(u*540)+'deg) scale('+s+')'});}
   const trail=setInterval(()=>{const p=center(f);burst(p.x,p.y,2,{v:1.2,g:.05,c:['#ffe14a','#fff','#ffb200'],s:3,up:0});},40);
   try{await f.animate(kf,{duration:sp(620),easing:'cubic-bezier(.45,0,.6,1)'}).finished;}catch(e){}
-  clearInterval(trail);f.remove();}
+  clearInterval(trail);f.remove();n.remove();}
 
 async function dropIn(list,baseDelay){ /* list of [node,c,r] already created above board */
   void B.offsetHeight;for(const [n,c,r] of list){n.style.transitionDelay=(baseDelay(c,r))+'ms';place(n,c,r);} }
@@ -926,7 +943,7 @@ async function featureAnim(res){
   } else {
     if(!(await playClip('clearout',t('clearT'),5000))) toast(t('clearT'),1200);
     clearTimeout(GZ.timer);setPose('chomp','bounce');frameReact();document.body.classList.add('eating');
-    const rm=f.removed.map(p=>nodes[p[0]][p[1]]);rm.forEach(nd=>nd.classList.add('win','clr'));B.classList.add('haswin');await sleep(650);
+    const rm=f.removed.map(p=>nodes[p[0]]&&nodes[p[0]][p[1]]).filter(Boolean);rm.forEach(nd=>nd.classList.add('win','clr'));B.classList.add('haswin');await sleep(650);
     rm.forEach(nd=>{nd.classList.add('pop');const p=center(nd);burst(p.x,p.y,9,{v:5,s:Math.max(3,p.w*.06)});});sfx.pop();sfx.eat(0);
     const mp=mouthPoint();crumbs(mp.x,mp.y+bd0());
     await sleep(320);rm.forEach(nd=>nd.remove());B.classList.remove('haswin');document.body.classList.remove('eating');
@@ -934,6 +951,11 @@ async function featureAnim(res){
   }
 }
 async function play(res,mode,gmBefore,baseShown){
+  window.__noFit=(window.__noFit||0)+1;
+  try{await playInner(res,mode,gmBefore,baseShown);}finally{window.__noFit--;if(window.renderGm)window.renderGm();}
+}
+async function playInner(res,mode,gmBefore,baseShown){
+  B.classList.remove('haswin');
   const b=bet(),old=[...B.children].filter(nd=>nd.classList&&nd.classList.contains('cell'));
   const keepSt={};old.forEach(nd=>{if(nd.classList.contains('stuck'))keepSt[(+nd.dataset.c)*5+(+nd.dataset.r)]=nd;});
   const outs=old.filter(nd=>!nd.classList.contains('stuck'));
@@ -949,7 +971,7 @@ async function play(res,mode,gmBefore,baseShown){
   if(res.feature) await featureAnim(res);
   let acc=0,i=0;
   for(const st of res.steps){
-    const rm=st.removed.map(p=>nodes[p[0]][p[1]]);rm.forEach(nd=>nd.classList.add('win'));B.classList.add('haswin');sfx.win(i++);poseFor(0,'hype','bounce');frameReact();
+    const rm=st.removed.map(p=>nodes[p[0]]&&nodes[p[0]][p[1]]).filter(Boolean);rm.forEach(nd=>nd.classList.add('win'));B.classList.add('haswin');sfx.win(i++);poseFor(0,'hype','bounce');frameReact();
     acc+=st.win;toast('+'+fmt(st.win*b));showWin(baseShown+acc*b,600);
     await sleep(700);
     rm.forEach(nd=>{nd.classList.add('pop');const p=center(nd);burst(p.x,p.y,11,{v:5.5,s:Math.max(3,p.w*.07)});});sfx.pop();
@@ -977,7 +999,7 @@ async function vitrinaEnd(res,baseShown){
 /* Gordo-eats-multiplier sequence: donuts fly off the grid up into the leaning Gordo's mouth */
 async function eatSequence(res,mode,gmBefore,baseShown){
   const b=bet(),st=$('#eat'),badge=$('#eatB');
-  let run=mode!=='base'?gmBefore:0;tip('mult','#board');badge.textContent='x'+run;setGm(run,true);
+  let run=mode!=='base'?GM.v:0;tip('mult','#board');badge.textContent='x'+run;setGm(run,true);
   clearTimeout(GZ.timer);st.classList.remove('out');st.classList.add('on');setPose('watch','bounce');frameReact();await sleep(450);
   let k=0;
   for(const m of res.mults){
@@ -1000,6 +1022,7 @@ async function eatSequence(res,mode,gmBefore,baseShown){
   st.classList.remove('on');
   poseFor(1400,'hype',null,'idle');
   if(mode==='base') setTimeout(()=>setGm(0,false),sp(1600));
+  else setGm(res.gmultAfter,true);
 }
 function bd0(){return $('#board').offsetWidth*.01;}
 
@@ -1199,8 +1222,10 @@ function applyAssets(){
       if(hu){hu.style.bottom='auto';hu.style.width=Math.max(36,bw*.12)+'px';
         const hw=hu.offsetWidth||bw*.12;
         hu.style.left=(L-hw-4)+'px';hu.style.top=(T+ih*.08)+'px';}
+      if(bw<8||bh<8) return;
+      if(window.renderGm) window.renderGm();
     };
-    fit();addEventListener('resize',fit);new ResizeObserver(fit).observe(bd);}
+    window.__fitFrame=fit;fit();addEventListener('resize',fit);new ResizeObserver(fit).observe(bd);}
 }
 function preload(){const urls=new Set();const add=u=>{if(typeof u==='string'&&u)urls.add(u);};Object.values(ASSETS).forEach(v=>{if(!v)return;if(typeof v==='string')add(v);else if(Array.isArray(v))v.forEach(add);else Object.values(v).forEach(add);});
   return Promise.all([...urls].map(u=>new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>r(i);i.src=u;})));}
@@ -1224,77 +1249,121 @@ Promise.all([preload(),fontP]).then(async()=>{
 
 <script>
 /* Page/standalone fit-by-construction layout fix (17 Dec) */
-/* layout-stack-2: board inside frame window, vertical stack, fsbar row */
-/* fit-by-construction: size the board (--bw) from the space actually left between the top bar and the bottom controls.
-   Works for any viewport height (no breakpoints). Only shrinks below the stylesheet size, never grows past it.
-   Each trial waits two animation frames so the game's own frame/Gordo positioning (ResizeObserver) has caught up. */
+/* layout-stack-4: one synchronous fit. Refit on viewport changes and when free spins start or end, never on pose/eat class flips. */
 (function(){
-  var host = document.getElementById('gc') || document.documentElement;
-  var q = function(s){ return host.querySelector(s) || document.querySelector(s); };
-  var running = false, again = false, tries = 0, timer = 0;
-  var raf = window.requestAnimationFrame ? window.requestAnimationFrame.bind(window) : function(f){ return setTimeout(f, 16); };
-  function vis(el){ if(!el) return false; var cs = getComputedStyle(el); return cs.display !== 'none' && cs.visibility !== 'hidden' && +cs.opacity > 0.05; }
-  function settle(cb){ raf(function(){ raf(function(){ setTimeout(cb, 0); }); }); }
-  function setBw(bw){ if (bw === null) host.style.removeProperty('--bw'); else host.style.setProperty('--bw', bw.toFixed(2) + 'px', 'important'); }
-  function run(){
-    if (running) { again = true; return; }
-    var frame = q('#frame'), top = q('.top'), foot = q('footer');
-    if (!frame || !top || !foot) return;
-    running = true; again = false;
-    var pad = 3;
-    var base = 0, lo = 0, hi = 0, best = 0, limitTop = 0, limitBot = 0, hostL = 0, hostR = 0, step = 0;
-    function done(){ running = false; if (again) { again = false; schedule(); } }
-    function fits(){
-      var fr = (q('.fimg') || frame).getBoundingClientRect(), f0 = frame.getBoundingClientRect();
-      var st = Math.min(fr.top, f0.top), sb = Math.max(fr.bottom, f0.bottom);
-      var bad = false;
-      ['#gordo', '#sign', '#hunger', '#fsbar'].forEach(function(s){ var el = q(s); if (vis(el)) { var r = el.getBoundingClientRect(); if (r.height > 0) { st = Math.min(st, r.top); sb = Math.max(sb, r.bottom); } } });
-      var bar = q('#fsbar');
-      if (bar && vis(bar)) { var size = Math.max(9, Math.min(13, bar.clientWidth / 32)); bar.style.fontSize = size + 'px';
-        bar.querySelectorAll('div').forEach(function(d){ var n = 0; while (d.scrollWidth > d.clientWidth + 1 && n++ < 6) { size = Math.max(8, size - 0.5); bar.style.fontSize = size + 'px'; } }); }
-      if (st < limitTop - 0.5 || sb > limitBot + 0.5) bad = true;
-      if (fr.right > fr.left && (fr.left < hostL - 0.5 || fr.right > hostR + 0.5)) bad = true;
-      return !bad;
-    }
-    function trial(bw, cb){ setBw(bw); settle(function(){ cb(fits()); }); }
-    function search(){
-      if (step >= 11 || hi - lo < 1) { setBw(best); settle(function(){ if (!fits() && best > lo) { best = lo; setBw(best); } settle(done); }); return; }
-      step++;
-      var mid = (lo + hi) / 2;
-      trial(mid, function(ok){ if (ok) { best = mid; lo = mid; } else { hi = mid; } search(); });
-    }
-    setBw(null);
-    settle(function(){
-      base = frame.getBoundingClientRect().width;
-      if (!base) { done(); return; }
-      limitTop = top.getBoundingClientRect().bottom + pad;
-      limitBot = foot.getBoundingClientRect().top - pad;
-      var hr = host.getBoundingClientRect(); hostL = hr.left; hostR = hr.right || innerWidth;
-      if (fits()) { done(); return; }
-      lo = Math.min(60, base); hi = base; best = lo;
-      trial(lo, function(ok){ if (!ok) { setBw(lo); settle(done); return; } search(); });
-    });
+  var host = document.documentElement;
+  var q = function(s){ return document.querySelector(s); };
+  var running = false, again = false, tries = 0, timer = 0, lastFs = false;
+  function vis(el){
+    if(!el) return false;
+    var cs = getComputedStyle(el);
+    return cs.display !== 'none' && cs.visibility !== 'hidden' && +cs.opacity > 0.05;
   }
-  function schedule(){ clearTimeout(timer); timer = setTimeout(run, 60); }
+  function setBw(bw){
+    if (bw === null) host.style.removeProperty('--bw');
+    else host.style.setProperty('--bw', (Math.round(bw * 100) / 100).toFixed(2) + 'px', 'important');
+    if (window.__fitFrame) window.__fitFrame();
+  }
+  function limits(){
+    var top = q('.top').getBoundingClientRect();
+    var foot = q('footer').getBoundingClientRect();
+    return { top: top.bottom + 4, bot: foot.top - 4 };
+  }
+  function fitFsText(){
+    var bar = q('#fsbar');
+    if (!bar || !vis(bar)) return;
+    var size = Math.max(9, Math.min(13, bar.clientWidth / 32));
+    bar.style.fontSize = size + 'px';
+    var guard = 0;
+    while (guard++ < 8) {
+      var overflow = false;
+      bar.querySelectorAll('div').forEach(function(d){ if (d.scrollWidth > d.clientWidth + 1) overflow = true; });
+      if (!overflow) break;
+      size = Math.max(8, size - 0.5);
+      bar.style.fontSize = size + 'px';
+    }
+  }
+  function overflowAmount(){
+    var frame = q('#frame');
+    var fr = (q('.fimg') || frame).getBoundingClientRect();
+    var f0 = frame.getBoundingClientRect();
+    var st = Math.min(fr.top, f0.top), sb = Math.max(fr.bottom, f0.bottom);
+    ['#gordo', '#sign', '#hunger', '#fsbar'].forEach(function(s){
+      var el = q(s);
+      if (vis(el)) { var r = el.getBoundingClientRect(); if (r.height > 0) { st = Math.min(st, r.top); sb = Math.max(sb, r.bottom); } }
+    });
+    var lim = limits();
+    var v = 0;
+    if (st < lim.top - 0.5) v = Math.max(v, lim.top - st);
+    if (sb > lim.bot + 0.5) v = Math.max(v, sb - lim.bot);
+    if (fr.left < -0.5) v = Math.max(v, -fr.left);
+    if (fr.right > innerWidth + 0.5) v = Math.max(v, fr.right - innerWidth);
+    return v;
+  }
+  function fits(){ return overflowAmount() <= 0.5; }
+  function run(){
+    if (window.__noFit) return;
+    if (running) { again = true; return; }
+    var frame = q('#frame');
+    var board = q('#board');
+    if (!frame || !board || !q('.top') || !q('footer')) return;
+    if (board.offsetWidth < 8 || frame.getBoundingClientRect().width < 8) return;
+    running = true; again = false;
+    fitFsText();
+    if (window.__fitFrame) window.__fitFrame();
+    var cur = frame.getBoundingClientRect().width;
+    if (cur < 8) { running = false; return; }
+    if (!fits()) {
+      var lo = 70, hi = cur, best = 70;
+      if (overflowAmountAt(lo) > 0.5) setBw(lo);
+      else {
+        for (var i = 0; i < 12 && hi - lo > 1; i++) {
+          var mid = (lo + hi) / 2;
+          if (overflowAmountAt(mid) <= 0.5) { best = mid; lo = mid; }
+          else hi = mid;
+        }
+        setBw(best);
+      }
+    } else if (!document.body.classList.contains('fs')) {
+      var saved = host.style.getPropertyValue('--bw');
+      if (saved) {
+        host.style.removeProperty('--bw');
+        if (window.__fitFrame) window.__fitFrame();
+        var natural = frame.getBoundingClientRect().width;
+        if (!(natural > cur + 2 && fits())) {
+          var lo2 = cur, hi2 = Math.max(natural, cur), best2 = cur;
+          for (var j = 0; j < 12 && hi2 - lo2 > 1; j++) {
+            var mid2 = (lo2 + hi2) / 2;
+            if (overflowAmountAt(mid2) <= 0.5) { best2 = mid2; lo2 = mid2; }
+            else hi2 = mid2;
+          }
+          setBw(best2);
+        }
+      }
+    }
+    fitFsText();
+    running = false;
+    if (again) { again = false; run(); }
+  }
+  function overflowAmountAt(bw){ setBw(bw); return overflowAmount(); }
+  function schedule(){ clearTimeout(timer); timer = setTimeout(run, 80); }
   function start(){
     var frame = q('#frame');
-    if (!frame || !q('footer') || !frame.getBoundingClientRect().width) { if (tries++ < 100) setTimeout(start, 150); return; }
+    if (!frame || !q('footer') || !frame.getBoundingClientRect().width) { if (tries++ < 80) setTimeout(start, 50); return; }
+    lastFs = document.body.classList.contains('fs');
     run();
-    setTimeout(run, 1200);
     window.addEventListener('resize', schedule);
     window.addEventListener('orientationchange', schedule);
-    if (window.visualViewport) { window.visualViewport.addEventListener('resize', schedule); }
-    if (window.ResizeObserver) {
-      var ro = new ResizeObserver(schedule);
-      [q('footer'), q('.top'), q('#fsbar')].forEach(function(el){ if (el) ro.observe(el); });
-      ro.observe(host);
+    if (window.MutationObserver) {
+      new MutationObserver(function(){
+        var fs = document.body.classList.contains('fs');
+        if (fs !== lastFs) { lastFs = fs; schedule(); }
+      }).observe(document.body, {attributes:true, attributeFilter:['class']});
     }
-    if (window.MutationObserver) new MutationObserver(schedule).observe(document.body, {attributes:true, attributeFilter:['class']});
     window.__fitLayout = run;
   }
   start();
 })();
-
 </script>
 </body>
 </html>
